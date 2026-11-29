@@ -16,12 +16,12 @@ def page(student, url, relative_base, gm=False, gallery=False):
         "Browse the Masks MHA NPC Gallery."
         if gallery else f"{student['real']} · {student['playbook']}\nPower: {student['power']}"
     )
-    if gm and not gallery:
+    if gm and not gallery and student.get('worst') and student.get('best'):
         description += f"\n{student['worst']} → {student['best']}"
     image = BASE_URL + "portraits/" + quote(student["portrait"])
     attr = lambda value: escape(value, quote=True)
     quotes = (
-        '<p><span id="worst" style="color: red"></span> ===&gt; '
+        '<p id="quotes"><span id="worst" style="color: red"></span> ===&gt; '
         '<span id="best" style="color: blue"></span></p>'
         if gm else ""
     )
@@ -29,6 +29,13 @@ def page(student, url, relative_base, gm=False, gallery=False):
         f'  <meta property="og:image" content="{attr(image)}">\n'
         f'  <meta property="og:image:alt" content="{attr(student["hero"] + " portrait")}">\n'
     )
+    related = [next((item for item in STUDENTS if item['slug'] == slug), None)
+               for slug in student.get('associated', [])]
+    related_links = ''.join(
+        f'<a href="{"gm" if gm else "X1"}/students/{attr(item["slug"])}.html">{escape(item["hero"])}</a><br>'
+        for item in related if item
+    )
+    associated_hidden = '' if related_links else ' hidden'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -58,6 +65,7 @@ def page(student, url, relative_base, gm=False, gallery=False):
         <p>Name: <span id="real-name"></span></p>
         <p><i id="playbook"></i></p>
 {('        ' + quotes) if quotes else ''}
+        <section id="associated"{associated_hidden}><h2>Associated Characters</h2><div id="associated-links">{related_links}</div></section>
       </td>
     </tr>
   </table>

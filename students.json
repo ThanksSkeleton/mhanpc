@@ -7,7 +7,8 @@
     "worst": "You're deaf to the universe",
     "best": "I'm glad to be the translator",
     "portrait": "Hanna_Phosphorea.PNG",
-    "slug": "phosphorea"
+    "slug": "phosphorea",
+    "rating": 3
   },
   {
     "hero": "Diving Belle",
@@ -17,7 +18,11 @@
     "worst": "You have zero discipline",
     "best": "I can teach them",
     "portrait": "Wendy_Diving_Belle.PNG",
-    "slug": "diving-belle"
+    "slug": "diving-belle",
+    "rating": 3,
+    "associated": [
+      "octomorph"
+    ]
   },
   {
     "hero": "Sandstorm",
@@ -27,17 +32,22 @@
     "worst": "I can't afford to fight fair",
     "best": "I need to set an example",
     "portrait": "Steve_Sandstorm.PNG",
-    "slug": "sandstorm"
+    "slug": "sandstorm",
+    "rating": 3
   },
   {
-    "hero": "Polarize",
+    "hero": "Polarity",
     "real": "Thomas Wight",
     "power": "Magnetokenisis",
     "playbook": "Nova",
     "worst": "You're ants",
     "best": "We cover each other",
     "portrait": "Thomas_Polarize.PNG",
-    "slug": "polarize"
+    "slug": "polarity",
+    "rating": 3,
+    "associated": [
+      "steelheart"
+    ]
   },
   {
     "hero": "Spectacle",
@@ -47,17 +57,8 @@
     "worst": "I'm the only one who's real",
     "best": "they have depth, too",
     "portrait": "Ryan_Spectacle.PNG",
-    "slug": "spectacle"
-  },
-  {
-    "hero": "Clockwork",
-    "real": "Haruto Sato",
-    "power": "Imp Bots",
-    "playbook": "Brain",
-    "worst": "Not my problem",
-    "best": "I have a responsiblity",
-    "portrait": "Haruto_Clockwork.PNG",
-    "slug": "clockwork"
+    "slug": "spectacle",
+    "rating": 3
   },
   {
     "hero": "SuperPosition",
@@ -67,47 +68,11 @@
     "worst": "I should rule",
     "best": "The world belongs to everyone",
     "portrait": "Cassie_SuperPosition.png",
-    "slug": "superposition"
-  },
-  {
-    "hero": "Anchor",
-    "real": "Ren Nakamura",
-    "power": "Slowtime Distortion",
-    "playbook": "Transformed",
-    "worst": "Leave me alone",
-    "best": "I'm with you all",
-    "portrait": "Ren_Anchor.PNG",
-    "slug": "anchor"
-  },
-  {
-    "hero": "Deja Vu",
-    "real": "Adam Rogers",
-    "power": "Do-Over + Precog Punch",
-    "playbook": "Newborn",
-    "worst": "Ethics? I don't understand",
-    "best": "I'll remember you",
-    "portrait": "Adam_Deja_Vu.PNG",
-    "slug": "deja-vu"
-  },
-  {
-    "hero": "Thorn",
-    "real": "Alexandria Li",
-    "power": "Jade Skin",
-    "playbook": "Doomed",
-    "worst": "you should feel my pain, too",
-    "best": "It's just pain - nothing more",
-    "portrait": "Alexandria_Thorn.png",
-    "slug": "thorn"
-  },
-  {
-    "hero": "Ascend",
-    "real": "Jacob Anderson",
-    "power": "Hyper Balloon",
-    "playbook": "Bull",
-    "worst": "Just blow it up",
-    "best": "Careful, they're here",
-    "portrait": "Jacob_Ascend.PNG",
-    "slug": "ascend"
+    "slug": "superposition",
+    "rating": 3,
+    "associated": [
+      "doctor-quantum"
+    ]
   },
   {
     "hero": "Inversion",
@@ -117,7 +82,50 @@
     "worst": "I hear your fear and I like it",
     "best": "That's my empathy",
     "portrait": "Kato_Inversion_v2.PNG",
-    "slug": "inversion"
+    "slug": "inversion",
+    "rating": 3
+  },
+  {
+    "hero": "Clockwork",
+    "real": "Haruto Sato",
+    "power": "Imp Bots",
+    "playbook": "Brain",
+    "worst": "Not my problem",
+    "best": "I have a responsiblity",
+    "portrait": "Haruto_Clockwork.PNG",
+    "slug": "clockwork",
+    "rating": 2
+  },
+  {
+    "hero": "Anchor",
+    "real": "Ren Nakamura",
+    "power": "Slowtime Distortion",
+    "playbook": "Transformed",
+    "worst": "Leave me alone",
+    "best": "I'm with you all",
+    "portrait": "Ren_Anchor.PNG",
+    "slug": "anchor",
+    "rating": 2
+  },
+  {
+    "hero": "Deja Vu",
+    "real": "Adam Rogers",
+    "power": "Do-Over + Precog Punch",
+    "playbook": "Newborn",
+    "worst": "Ethics? I don't understand",
+    "best": "I'll remember you",
+    "portrait": "Adam_Deja_Vu.PNG",
+    "slug": "deja-vu",
+    "rating": 2
+  },
+  {
+    "hero": "Finale",
+    "real": "Basil Gray",
+    "power": "Juggle, Curtain Call",
+    "playbook": "Doomed",
+    "portrait": "Basil_Finale.jpg",
+    "slug": "finale",
+    "rating": 2
   },
   {
     "hero": "Gemma Taku",
@@ -128,6 +136,102 @@
     "worst": "Nothing to learn here",
     "best": "Be the best of both worlds",
     "portrait": "Ko'ona_Gemma_Taku.PNG",
-    "slug": "gemma-taku"
+    "slug": "gemma-taku",
+    "rating": 1
+  },
+  {
+    "hero": "Honeybee",
+    "real": "Becca Nostros",
+    "power": "Command Insects, Sting Pistol",
+    "playbook": "Innocent",
+    "portrait": "Becca_Honeybee.PNG",
+    "slug": "honeybee",
+    "rating": 1,
+    "associated": [
+      "sovereign"
+    ]
+  },
+  {
+    "hero": "Steelheart",
+    "real": "Trevor Wight",
+    "power": "Create Metal",
+    "playbook": "Joined (Nova)",
+    "portrait": "Trevor_Steelheart.PNG",
+    "slug": "steelheart",
+    "rating": 1,
+    "associated": [
+      "polarity"
+    ]
+  },
+  {
+    "hero": "Salvo",
+    "real": "Akira Okada",
+    "power": "Bone Missiles",
+    "playbook": "Scion",
+    "portrait": "Akira_Salvo.jpg",
+    "slug": "salvo",
+    "rating": 1,
+    "associated": [
+      "killshot"
+    ]
+  },
+  {
+    "hero": "Ascend",
+    "real": "Jacob Anderson",
+    "power": "Hyper Balloon",
+    "playbook": "Bull",
+    "worst": "Just blow it up",
+    "best": "Careful, they're here",
+    "portrait": "Jacob_Ascend.PNG",
+    "slug": "ascend",
+    "rating": 1
+  },
+  {
+    "hero": "Killshot",
+    "real": "Sakada Okada",
+    "power": "Bone Arrow",
+    "playbook": "Parent of Scion",
+    "portrait": "placeholder.svg",
+    "slug": "killshot",
+    "category": "other",
+    "associated": [
+      "salvo"
+    ]
+  },
+  {
+    "hero": "Sovereign",
+    "real": "Rebecca Nostros",
+    "power": "Command",
+    "playbook": "Innocent (Villain)",
+    "portrait": "placeholder.svg",
+    "slug": "sovereign",
+    "category": "other",
+    "associated": [
+      "honeybee"
+    ]
+  },
+  {
+    "hero": "Doctor Quantum",
+    "real": "Quinten Quantum",
+    "power": "Infinite Elasticity",
+    "playbook": "Legacy",
+    "portrait": "Quinten_Doctor_Quantum.PNG",
+    "slug": "doctor-quantum",
+    "category": "other",
+    "associated": [
+      "superposition"
+    ]
+  },
+  {
+    "hero": "Octomorph",
+    "real": "Akito Hattori",
+    "power": "Octostance",
+    "playbook": "Mentor",
+    "portrait": "Akito_Octomorph.PNG",
+    "slug": "octomorph",
+    "category": "other",
+    "associated": [
+      "diving-belle"
+    ]
   }
 ]

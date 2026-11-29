@@ -233,5 +233,23 @@
     "associated": [
       "diving-belle"
     ]
+  },
+  {
+    "hero": "Pyra",
+    "real": "Tonya Price",
+    "power": "Foxfire",
+    "playbook": "Teacher",
+    "portrait": "Tonya_Pyra.PNG",
+    "slug": "pyra",
+    "category": "other"
+  },
+  {
+    "hero": "Stonesurge",
+    "real": "Ikuo Shigeta",
+    "power": "Earthshaping",
+    "playbook": "Counselor",
+    "portrait": "Ikuo_Stonesurge.PNG",
+    "slug": "stonesurge",
+    "category": "other"
   }
 ]

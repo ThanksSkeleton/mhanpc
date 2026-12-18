@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MHA Masks character and playbook records",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      { "$ref": "#/$defs/character" },
+      { "$ref": "#/$defs/restrictedPlaybook" },
+      { "$ref": "#/$defs/draftNpc" }
+    ]
+  },
+  "$defs": {
+    "nonempty": {"type":"string","minLength":1},
+    "slug": {"type":"string","pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "label": {"enum":["Danger","Freak","Savior","Superior","Mundane"]},
+    "quirk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "gadget"],
+      "properties": {
+        "name": {"$ref":"#/$defs/nonempty"},
+        "description": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "Null means a description has not been supplied."
+        },
+        "gadget": {
+          "type": "boolean",
+          "description": "True when the capability is provided by equipment rather than a quirk or learned skill."
+        }
+      }
+    },
+    "labelBonus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label","amount"],
+      "properties": {
+        "label": {"$ref":"#/$defs/label"},
+        "amount": {"type":"integer","minimum":1}
+      }
+    },
+    "move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {"$ref":"#/$defs/nonempty"},
+        "choice": {"$ref":"#/$defs/nonempty"}
+      }
+    },
+    "mentor": {
+      "type":"object",
+      "additionalProperties":false,
+      "required":["npc","embodies","denies"],
+      "properties":{
+        "npc":{"$ref":"#/$defs/slug"},
+        "embodies":{"$ref":"#/$defs/label"},
+        "denies":{"$ref":"#/$defs/label"}
+      }
+    },
+    "resource": {
+      "type":"object","additionalProperties":false,"required":["type","name"],
+      "properties":{"type":{"$ref":"#/$defs/nonempty"},"name":{"$ref":"#/$defs/nonempty"}}
+    },
+    "choiceList": {
+      "type":"array","items":{"$ref":"#/$defs/nonempty"},"uniqueItems":true
+    },
+    "audience": {
+      "type":"object","additionalProperties":false,"required":["love_reason","advantages","demands"],
+      "properties":{
+        "love_reason":{"$ref":"#/$defs/nonempty"},
+        "advantages":{"$ref":"#/$defs/choiceList"},
+        "demands":{"$ref":"#/$defs/choiceList"}
+      }
+    },
+    "legacyMembers": {
+      "type":"object","additionalProperties":false,
+      "properties":{
+        "still_active_and_prominent":{"$ref":"#/$defs/slug"},
+        "retired_and_judgemental":{"$ref":"#/$defs/slug"},
+        "next_possible_member":{"$ref":"#/$defs/slug"},
+        "greatest_opponent":{"$ref":"#/$defs/slug"}
+      }
+    },
+    "premade": {
+      "type":"object",
+      "additionalProperties":false,
+      "properties":{
+        "label_bonus":{"$ref":"#/$defs/labelBonus"},
+        "moves":{"type":"array","items":{"$ref":"#/$defs/move"}},
+        "mentor":{"$ref":"#/$defs/mentor"},
+        "resources":{"type":"array","items":{"$ref":"#/$defs/resource"}},
+        "drives":{"$ref":"#/$defs/choiceList"},
+        "flares":{"$ref":"#/$defs/choiceList"},
+        "audience":{"$ref":"#/$defs/audience"},
+        "legacy_members":{"$ref":"#/$defs/legacyMembers"}
+      }
+    },
+    "character": {
+      "type":"object",
+      "additionalProperties":false,
+      "required":["hero","real","playbook","portrait","slug","quirks"],
+      "properties":{
+        "hero":{"$ref":"#/$defs/nonempty"},
+        "alternate":{"$ref":"#/$defs/nonempty"},
+        "real":{"$ref":"#/$defs/nonempty"},
+        "playbook":{"$ref":"#/$defs/nonempty"},
+        "worst":{"$ref":"#/$defs/nonempty"},
+        "best":{"$ref":"#/$defs/nonempty"},
+        "portrait":{"$ref":"#/$defs/nonempty"},
+        "ai_portrait":{"$ref":"#/$defs/nonempty"},
+        "slug":{"$ref":"#/$defs/slug"},
+        "rating":{"type":"integer","minimum":1,"maximum":3},
+        "category":{"enum":["students","other"]},
+        "associated":{"type":"array","items":{"$ref":"#/$defs/slug"},"uniqueItems":true},
+        "quirks":{"type":"array","items":{"$ref":"#/$defs/quirk"},"minItems":1},
+        "premade":{"$ref":"#/$defs/premade"}
+      }
+    },
+    "restrictedPlaybook": {
+      "type":"object","additionalProperties":false,"required":["playbook","slug","rating","justification"],
+      "properties":{
+        "playbook":{"$ref":"#/$defs/nonempty"},
+        "slug":{"$ref":"#/$defs/slug"},
+        "rating":{"const":0},
+        "justification":{"$ref":"#/$defs/nonempty"}
+      }
+    },
+    "draftNpc": {
+      "type":"object","additionalProperties":false,"required":["slug","hero","category","draft","quirks"],
+      "properties":{
+        "slug":{"$ref":"#/$defs/slug"},
+        "hero":{"$ref":"#/$defs/nonempty"},
+        "real":{"$ref":"#/$defs/nonempty"},
+        "category":{"const":"other"},
+        "draft":{"const":true},
+        "quirks":{"type":"array","items":{"$ref":"#/$defs/quirk"}}
+      }
+    }
+  }
+}

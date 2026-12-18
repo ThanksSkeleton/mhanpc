@@ -7,7 +7,22 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).parent
 BASE_URL = "https://thanksskeleton.github.io/mhanpc/"
-STUDENTS = json.loads((ROOT / "students.json").read_text(encoding="utf-8"))
+RECORDS = json.loads((ROOT / "students.json").read_text(encoding="utf-8"))
+
+
+def gallery_record(record):
+    """Project typed source data to the existing gallery contract.
+
+    The old power field is generated, never authored. Premade choices and
+    draft NPCs are not yet exposed in the gallery.
+    """
+    projected = {key: value for key, value in record.items() if key != "premade"}
+    if "quirks" in record:
+        projected["power"] = " + ".join(quirk["name"] for quirk in record["quirks"])
+    return projected
+
+
+STUDENTS = [gallery_record(record) for record in RECORDS if not record.get("draft")]
 PLACEHOLDER = "portraits/placeholder.svg"
 
 

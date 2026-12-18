@@ -37,7 +37,45 @@ function select(student) {
   show(student);
 }
 
+function updateMetadata(student, portrait) {
+  const restricted = typeof student.justification === 'string';
+  const gallery = !gm && isGalleryUrl();
+  document.title = gallery ? 'Masks MHA NPC Gallery' : (student.hero || student.playbook) + ' | MHA NPCs';
+  const description = gallery ? 'Browse the Masks MHA NPC Gallery.' :
+    restricted ? student.justification :
+    `${student.real} · ${student.playbook}\nPower: ${student.power}` +
+    (gm && student.worst && student.best ? `\n${student.worst} → ${student.best}` : '');
+  document.querySelector('meta[name="description"]').content = description;
+  document.querySelector('meta[property="og:title"]').content = document.title;
+  document.querySelector('meta[property="og:description"]').content = description;
+  document.querySelector('meta[property="og:url"]').content = new URL(location.pathname, base).href;
+  document.querySelector('meta[name="twitter:card"]').content = restricted ? 'summary' : 'summary_large_image';
+  for (const [property, value] of [['og:image', portrait?.src], ['og:image:alt', portrait?.alt]]) {
+    let tag = document.querySelector(`meta[property="${property}"]`);
+    if (restricted) {
+      tag?.remove();
+    } else {
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute('property', property);
+        document.head.append(tag);
+      }
+      tag.content = value;
+    }
+  }
+}
+
 function show(student) {
+  const restricted = typeof student.justification === 'string';
+  const justification = document.getElementById('justification');
+  document.getElementById('character-details').hidden = restricted;
+  justification.hidden = !restricted;
+  justification.textContent = restricted ? student.justification : '';
+  radios[students.indexOf(student)].checked = true;
+  if (restricted) {
+    updateMetadata(student);
+    return;
+  }
   const portrait = displayArtwork(student, mode === 'ai' ? 'ai' : 'original', 'portrait');
   if (gm) displayArtwork(student, 'ai', 'ai-portrait');
   const hero = document.getElementById('hero');
@@ -72,24 +110,15 @@ function show(student) {
     document.getElementById('quotes').hidden = !(student.worst && student.best);
   }
 
-  {
-    const gallery = !gm && isGalleryUrl();
-    document.title = gallery ? 'Masks MHA NPC Gallery' : student.hero + ' | MHA NPCs';
-    const description = gallery ? 'Browse the Masks MHA NPC Gallery.' :
-      `${student.real} · ${student.playbook}\nPower: ${student.power}` +
-      (gm && student.worst && student.best ? `\n${student.worst} → ${student.best}` : '');
-    document.querySelector('meta[name="description"]').content = description;
-    document.querySelector('meta[property="og:title"]').content = document.title;
-    document.querySelector('meta[property="og:description"]').content = description;
-    document.querySelector('meta[property="og:url"]').content = new URL(location.pathname, base).href;
-    const imageMeta = document.querySelector('meta[property="og:image"]');
-    if (imageMeta) imageMeta.content = portrait.src;
-    const imageAltMeta = document.querySelector('meta[property="og:image:alt"]');
-    if (imageAltMeta) imageAltMeta.content = portrait.alt;
-  }
-  radios[students.indexOf(student)].checked = true;
+  updateMetadata(student, portrait);
 }
 
+const tierLabels = {
+  3: 'Solid as PC -OR- NPC',
+  2: 'Ok as PC',
+  1: 'Difficult as PC',
+  0: 'Not Allowed',
+};
 let currentCategory;
 let currentRating;
 students.forEach((student, index) => {
@@ -102,12 +131,10 @@ students.forEach((student, index) => {
     currentRating = undefined;
   }
   if (category === 'students' && student.rating !== currentRating) {
-    if (currentRating !== undefined) {
-      const divider = document.createElement('hr');
-      divider.style.width = '8rem';
-      divider.style.marginLeft = '0';
-      list.append(divider);
-    }
+    const heading = document.createElement('h3');
+    heading.className = student.rating === 0 ? 'tier-heading restricted' : 'tier-heading';
+    heading.textContent = tierLabels[student.rating];
+    list.append(heading);
     currentRating = student.rating;
   }
   const label = document.createElement('label');
@@ -119,11 +146,16 @@ students.forEach((student, index) => {
   radios.push(radio);
 
   const name = document.createElement('b');
-  name.textContent = student.hero;
+  name.textContent = student.hero || student.playbook;
   const playbook = document.createElement('i');
   playbook.textContent = student.playbook;
 
-  label.append(radio, ' - ', name, ' - ', playbook);
+  if (student.justification) {
+    label.className = 'restricted';
+    label.append(radio, ' - ', name);
+  } else {
+    label.append(radio, ' - ', name, ' - ', playbook);
+  }
   list.append(label, document.createElement('br'));
 });
 

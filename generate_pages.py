@@ -25,22 +25,24 @@ def preview_artwork(student, mode):
 
 def page(student, url, relative_base, mode="original", section="X1/students/", gallery=False):
     gm = mode == "gm"
-    title = "Masks MHA NPC Gallery" if gallery else f"{student['hero']} | MHA NPCs"
+    restricted = "justification" in student
+    title = "Masks MHA NPC Gallery" if gallery else f"{student.get('hero', student['playbook'])} | MHA NPCs"
     description = (
         "Browse the Masks MHA NPC Gallery."
-        if gallery else f"{student['real']} · {student['playbook']}\nPower: {student['power']}"
+        if gallery else student["justification"] if restricted
+        else f"{student['real']} · {student['playbook']}\nPower: {student['power']}"
     )
     if gm and not gallery and student.get('worst') and student.get('best'):
         description += f"\n{student['worst']} → {student['best']}"
     image = BASE_URL + quote(preview_artwork(student, mode), safe="/")
-    image_alt = student["hero"] + (" AI reference sheet" if mode == "ai" else " portrait")
+    image_alt = student.get("hero", "") + (" AI reference sheet" if mode == "ai" else " portrait")
     attr = lambda value: escape(value, quote=True)
     quotes = (
         '<p id="quotes"><span id="worst" style="color: red"></span> ===&gt; '
         '<span id="best" style="color: blue"></span></p>'
         if gm else ""
     )
-    image_tags = (
+    image_tags = "" if restricted else (
         f'  <meta property="og:image" content="{attr(image)}">\n'
         f'  <meta property="og:image:alt" content="{attr(image_alt)}">\n'
     )
@@ -54,12 +56,14 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
 
     def figure(image_id, artwork_mode, caption=""):
         src = artwork(student, artwork_mode)
-        alt = student["hero"] + (" AI reference sheet" if artwork_mode == "ai" else " portrait")
+        alt = student.get("hero", "") + (" AI reference sheet" if artwork_mode == "ai" else " portrait")
         style = "reference-sheet" if artwork_mode == "ai" else "original-portrait"
         label = f"<figcaption>{caption}</figcaption>" if caption else ""
+        href_attr = "" if restricted else f' href="{attr(quote(src, safe="/"))}"'
+        src_attr = "" if restricted else f' src="{attr(quote(src, safe="/"))}"'
         return (f'<figure class="artwork {style}">'
-                f'<a id="{image_id}-link" href="{attr(quote(src, safe="/"))}" target="_blank" rel="noopener">'
-                f'<img id="{image_id}" src="{attr(quote(src, safe="/"))}" alt="{attr(alt)}"></a>'
+                f'<a id="{image_id}-link"{href_attr} target="_blank" rel="noopener">'
+                f'<img id="{image_id}"{src_attr} alt="{attr(alt)}"></a>'
                 f'{label}</figure>')
 
     if gm:
@@ -80,7 +84,7 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
   <meta property="og:title" content="{attr(title)}">
   <meta property="og:description" content="{attr(description)}">
 {image_tags.rstrip()}
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="{'summary' if restricted else 'summary_large_image'}">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="artwork.css">
 </head>
@@ -90,6 +94,8 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
       <form id="students"></form>
     </div>
     <div class="character">
+      <p id="justification" class="restricted"{'' if restricted else ' hidden'}>{escape(student.get("justification", ""))}</p>
+      <div id="character-details"{' hidden' if restricted else ''}>
       <div class="artworks{' dual' if gm else ''}">{figures}</div>
       <h1 id="hero"></h1>
       <p>Power: <span id="power"></span></p>
@@ -97,6 +103,7 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
       <p><i id="playbook"></i></p>
 {('      ' + quotes) if quotes else ''}
       <section id="associated"{associated_hidden}><h2>Associated Characters</h2><div id="associated-links">{related_links}</div></section>
+      </div>
     </div>
   </main>
   <script src="{'gm/' if gm else ''}students.js"></script>
@@ -115,6 +122,7 @@ def write_page(path, url, base, mode, section, student, gallery=False):
 def generate():
     # Ensure browser data and pre-rendered previews agree even if a mapped file is removed.
     records = [
+        student if "justification" in student else
         {**student,
          "portrait": artwork(student, "original").removeprefix("portraits/"),
          "ai_portrait": student.get("ai_portrait") if artwork(student, "ai") != PLACEHOLDER else None}

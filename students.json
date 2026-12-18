@@ -101,7 +101,7 @@
     "best": "I have a responsibility",
     "portrait": "Haruto_Clockwork.PNG",
     "slug": "clockwork",
-    "rating": 2,
+    "rating": 3,
     "ai_portrait": "clockwork.png"
   },
   {
@@ -113,8 +113,20 @@
     "best": "I'm with you all",
     "portrait": "Ren_Badger.PNG",
     "slug": "badger",
-    "rating": 2,
+    "rating": 3,
     "ai_portrait": "Badger.png"
+  },
+  {
+    "hero": "Ascend",
+    "real": "Jacob Anderson",
+    "power": "Hyper Balloon",
+    "playbook": "Bull",
+    "worst": "Just blow it up",
+    "best": "Careful, they're here",
+    "portrait": "Jacob_Ascend.PNG",
+    "slug": "ascend",
+    "rating": 3,
+    "ai_portrait": "Ascend.png"
   },
   {
     "hero": "Finale",
@@ -136,8 +148,21 @@
     "best": "Be the best of both worlds",
     "portrait": "Ko'ona_Gemma_Taku.PNG",
     "slug": "gemma-taku",
-    "rating": 1,
+    "rating": 2,
     "ai_portrait": "GemmaTaku.png"
+  },
+  {
+    "hero": "Salvo",
+    "real": "Akira Okada",
+    "power": "Bone Missiles",
+    "playbook": "Scion",
+    "portrait": "Akira_Salvo.jpg",
+    "slug": "salvo",
+    "rating": 2,
+    "associated": [
+      "killshot"
+    ],
+    "ai_portrait": "salvo.png"
   },
   {
     "hero": "Honeybee",
@@ -166,31 +191,6 @@
     "ai_portrait": "Steelheart.png"
   },
   {
-    "hero": "Salvo",
-    "real": "Akira Okada",
-    "power": "Bone Missiles",
-    "playbook": "Scion",
-    "portrait": "Akira_Salvo.jpg",
-    "slug": "salvo",
-    "rating": 1,
-    "associated": [
-      "killshot"
-    ],
-    "ai_portrait": "salvo.png"
-  },
-  {
-    "hero": "Ascend",
-    "real": "Jacob Anderson",
-    "power": "Hyper Balloon",
-    "playbook": "Bull",
-    "worst": "Just blow it up",
-    "best": "Careful, they're here",
-    "portrait": "Jacob_Ascend.PNG",
-    "slug": "ascend",
-    "rating": 1,
-    "ai_portrait": "Ascend.png"
-  },
-  {
     "hero": "Pyre",
     "real": "Ambrose Gordon",
     "power": "Cauterizing Flames, Scorching Evolution",
@@ -202,6 +202,36 @@
       "deja-vu"
     ],
     "ai_portrait": "pyre.png"
+  },
+  {
+    "playbook": "Janus",
+    "slug": "janus",
+    "rating": 0,
+    "justification": "Character concept (\"splitting identity between normal life and hero life\") does not make much sense as a standalone concept in a \"Academia\" style setting."
+  },
+  {
+    "playbook": "Harbinger",
+    "slug": "harbinger",
+    "rating": 0,
+    "justification": "Relies too much on time travel, paradox, and predistination future. Also, the GM doesn't like this playbook."
+  },
+  {
+    "playbook": "Nomad",
+    "slug": "nomad",
+    "rating": 0,
+    "justification": "Emphasis on rootlessness does not fit the \"Academy\" setting very well. Also, the GM doesn't like this playbook."
+  },
+  {
+    "playbook": "Soldier",
+    "slug": "soldier",
+    "rating": 0,
+    "justification": "In most ways, the themes of the Soldier belong to every student in this setting, so picking this as a standalone concept is redundant."
+  },
+  {
+    "playbook": "Reformed",
+    "slug": "reformed",
+    "rating": 0,
+    "justification": "A true villain choosing to reform and become good is way too weighty for a character's backstory and does not fit the Academy setting well. Recommend choosing Scion for a similar type of character. Also, the GM doesn't like this playbook."
   },
   {
     "hero": "Deja Vu",

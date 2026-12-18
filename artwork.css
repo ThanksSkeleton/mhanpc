@@ -24,3 +24,6 @@
   .artworks.dual { flex-direction: column; }
   .dual .artwork { flex: none; }
 }
+
+.tier-heading { font-size: 1rem; margin: .85rem 0 .35rem; }
+.restricted { color: red; }

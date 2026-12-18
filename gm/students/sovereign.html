@@ -16,25 +16,23 @@ Power: Command">
   <meta property="og:image:alt" content="Sovereign portrait">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="artwork.css">
 </head>
-<body>
-  <table width="100%">
-    <tr>
-      <td width="35%" valign="top">
-        <form id="students"></form>
-      </td>
-      <td valign="top">
-        <img id="portrait" height="600" alt="">
-        <h1 id="hero"></h1>
-        <p>Power: <span id="power"></span></p>
-        <p>Name: <span id="real-name"></span></p>
-        <p><i id="playbook"></i></p>
-        <p id="quotes"><span id="worst" style="color: red"></span> ===&gt; <span id="best" style="color: blue"></span></p>
-        <section id="associated"><h2>Associated Characters</h2><div id="associated-links"><a href="gm/students/honeybee.html">Honeybee</a><br></div></section>
-      </td>
-    </tr>
-  </table>
-
+<body data-mode="gm" data-section="gm/students/">
+  <main class="browser">
+    <div class="sidebar">
+      <form id="students"></form>
+    </div>
+    <div class="character">
+      <div class="artworks dual"><figure class="artwork original-portrait"><a id="portrait-link" href="portraits/placeholder.svg" target="_blank" rel="noopener"><img id="portrait" src="portraits/placeholder.svg" alt="Sovereign portrait"></a><figcaption>Non-AI artwork</figcaption></figure><figure class="artwork reference-sheet"><a id="ai-portrait-link" href="portraits/placeholder.svg" target="_blank" rel="noopener"><img id="ai-portrait" src="portraits/placeholder.svg" alt="Sovereign AI reference sheet"></a><figcaption>AI reference sheet</figcaption></figure></div>
+      <h1 id="hero"></h1>
+      <p>Power: <span id="power"></span></p>
+      <p>Name: <span id="real-name"></span></p>
+      <p><i id="playbook"></i></p>
+      <p id="quotes"><span id="worst" style="color: red"></span> ===&gt; <span id="best" style="color: blue"></span></p>
+      <section id="associated"><h2>Associated Characters</h2><div id="associated-links"><a href="gm/students/honeybee.html">Honeybee</a><br></div></section>
+    </div>
+  </main>
   <script src="gm/students.js"></script>
   <script src="app.js"></script>
 </body>

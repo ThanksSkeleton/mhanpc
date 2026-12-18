@@ -8,7 +8,8 @@
     "best": "I'm glad to be the translator",
     "portrait": "Hanna_Phosphorea.PNG",
     "slug": "phosphorea",
-    "rating": 3
+    "rating": 3,
+    "ai_portrait": "Phosphorea.png"
   },
   {
     "hero": "Diving Belle",
@@ -22,7 +23,8 @@
     "rating": 3,
     "associated": [
       "octomorph"
-    ]
+    ],
+    "ai_portrait": "DivingBelle.png"
   },
   {
     "hero": "Sandstorm",
@@ -33,7 +35,8 @@
     "best": "I need to set an example",
     "portrait": "Steve_Sandstorm.PNG",
     "slug": "sandstorm",
-    "rating": 3
+    "rating": 3,
+    "ai_portrait": "Sandstorm.png"
   },
   {
     "hero": "Polarity",
@@ -47,7 +50,8 @@
     "rating": 3,
     "associated": [
       "steelheart"
-    ]
+    ],
+    "ai_portrait": "Polarity.png"
   },
   {
     "hero": "Spectacle",
@@ -58,7 +62,8 @@
     "best": "they have depth, too",
     "portrait": "Ryan_Spectacle.PNG",
     "slug": "spectacle",
-    "rating": 3
+    "rating": 3,
+    "ai_portrait": "Spectacle.png"
   },
   {
     "hero": "SuperPosition",
@@ -72,7 +77,8 @@
     "rating": 3,
     "associated": [
       "doctor-quantum"
-    ]
+    ],
+    "ai_portrait": "Superposition.png"
   },
   {
     "hero": "Inversion",
@@ -83,7 +89,8 @@
     "best": "That's my empathy",
     "portrait": "Kato_Inversion_v2.PNG",
     "slug": "inversion",
-    "rating": 3
+    "rating": 3,
+    "ai_portrait": "Inversion.png"
   },
   {
     "hero": "Clockwork",
@@ -94,7 +101,8 @@
     "best": "I have a responsibility",
     "portrait": "Haruto_Clockwork.PNG",
     "slug": "clockwork",
-    "rating": 2
+    "rating": 2,
+    "ai_portrait": "clockwork.png"
   },
   {
     "hero": "Badger",
@@ -105,7 +113,8 @@
     "best": "I'm with you all",
     "portrait": "Ren_Badger.PNG",
     "slug": "badger",
-    "rating": 2
+    "rating": 2,
+    "ai_portrait": "Badger.png"
   },
   {
     "hero": "Finale",
@@ -114,7 +123,8 @@
     "playbook": "Doomed",
     "portrait": "Basil_Finale.jpg",
     "slug": "finale",
-    "rating": 2
+    "rating": 2,
+    "ai_portrait": "Finale.png"
   },
   {
     "hero": "Gemma Taku",
@@ -126,7 +136,8 @@
     "best": "Be the best of both worlds",
     "portrait": "Ko'ona_Gemma_Taku.PNG",
     "slug": "gemma-taku",
-    "rating": 1
+    "rating": 1,
+    "ai_portrait": "GemmaTaku.png"
   },
   {
     "hero": "Honeybee",
@@ -138,7 +149,8 @@
     "rating": 1,
     "associated": [
       "sovereign"
-    ]
+    ],
+    "ai_portrait": "Honeybee.png"
   },
   {
     "hero": "Steelheart",
@@ -150,7 +162,8 @@
     "rating": 1,
     "associated": [
       "polarity"
-    ]
+    ],
+    "ai_portrait": "Steelheart.png"
   },
   {
     "hero": "Salvo",
@@ -162,7 +175,8 @@
     "rating": 1,
     "associated": [
       "killshot"
-    ]
+    ],
+    "ai_portrait": "salvo.png"
   },
   {
     "hero": "Ascend",
@@ -173,7 +187,8 @@
     "best": "Careful, they're here",
     "portrait": "Jacob_Ascend.PNG",
     "slug": "ascend",
-    "rating": 1
+    "rating": 1,
+    "ai_portrait": "Ascend.png"
   },
   {
     "hero": "Pyre",
@@ -185,7 +200,8 @@
     "rating": 1,
     "associated": [
       "deja-vu"
-    ]
+    ],
+    "ai_portrait": "pyre.png"
   },
   {
     "hero": "Deja Vu",

@@ -16,25 +16,23 @@ Power: Slowtime Distortion">
   <meta property="og:image:alt" content="Badger portrait">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="artwork.css">
 </head>
-<body>
-  <table width="100%">
-    <tr>
-      <td width="35%" valign="top">
-        <form id="students"></form>
-      </td>
-      <td valign="top">
-        <img id="portrait" height="600" alt="">
-        <h1 id="hero"></h1>
-        <p>Power: <span id="power"></span></p>
-        <p>Name: <span id="real-name"></span></p>
-        <p><i id="playbook"></i></p>
+<body data-mode="original" data-section="X1/students/">
+  <main class="browser">
+    <div class="sidebar">
+      <form id="students"></form>
+    </div>
+    <div class="character">
+      <div class="artworks"><figure class="artwork original-portrait"><a id="portrait-link" href="portraits/Ren_Badger.PNG" target="_blank" rel="noopener"><img id="portrait" src="portraits/Ren_Badger.PNG" alt="Badger portrait"></a></figure></div>
+      <h1 id="hero"></h1>
+      <p>Power: <span id="power"></span></p>
+      <p>Name: <span id="real-name"></span></p>
+      <p><i id="playbook"></i></p>
 
-        <section id="associated" hidden><h2>Associated Characters</h2><div id="associated-links"></div></section>
-      </td>
-    </tr>
-  </table>
-
+      <section id="associated" hidden><h2>Associated Characters</h2><div id="associated-links"></div></section>
+    </div>
+  </main>
   <script src="students.js"></script>
   <script src="app.js"></script>
 </body>

@@ -1,4 +1,4 @@
-"""Generate the static pages Discord reads before JavaScript runs."""
+"""Generate static browser pages and mode-specific Discord previews."""
 
 import json
 from html import escape
@@ -7,10 +7,24 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).parent
 BASE_URL = "https://thanksskeleton.github.io/mhanpc/"
-STUDENTS = json.loads((ROOT / "students.json").read_text())
+STUDENTS = json.loads((ROOT / "students.json").read_text(encoding="utf-8"))
+PLACEHOLDER = "portraits/placeholder.svg"
 
 
-def page(student, url, relative_base, gm=False, gallery=False):
+def artwork(student, mode):
+    field, directory = ("ai_portrait", "ai_portraits/") if mode == "ai" else ("portrait", "portraits/")
+    filename = student.get(field)
+    path = directory + filename if filename else PLACEHOLDER
+    return path if (ROOT / path).is_file() else PLACEHOLDER
+
+
+def preview_artwork(student, mode):
+    # GM shows both artworks in the browser; its embed uses the original.
+    return artwork(student, "ai" if mode == "ai" else "original")
+
+
+def page(student, url, relative_base, mode="original", section="X1/students/", gallery=False):
+    gm = mode == "gm"
     title = "Masks MHA NPC Gallery" if gallery else f"{student['hero']} | MHA NPCs"
     description = (
         "Browse the Masks MHA NPC Gallery."
@@ -18,24 +32,41 @@ def page(student, url, relative_base, gm=False, gallery=False):
     )
     if gm and not gallery and student.get('worst') and student.get('best'):
         description += f"\n{student['worst']} → {student['best']}"
-    image = BASE_URL + "portraits/" + quote(student["portrait"])
+    image = BASE_URL + quote(preview_artwork(student, mode), safe="/")
+    image_alt = student["hero"] + (" AI reference sheet" if mode == "ai" else " portrait")
     attr = lambda value: escape(value, quote=True)
     quotes = (
         '<p id="quotes"><span id="worst" style="color: red"></span> ===&gt; '
         '<span id="best" style="color: blue"></span></p>'
         if gm else ""
     )
-    image_tags = "" if gallery else (
+    image_tags = (
         f'  <meta property="og:image" content="{attr(image)}">\n'
-        f'  <meta property="og:image:alt" content="{attr(student["hero"] + " portrait")}">\n'
+        f'  <meta property="og:image:alt" content="{attr(image_alt)}">\n'
     )
     related = [next((item for item in STUDENTS if item['slug'] == slug), None)
                for slug in student.get('associated', [])]
     related_links = ''.join(
-        f'<a href="{"gm" if gm else "X1"}/students/{attr(item["slug"])}.html">{escape(item["hero"])}</a><br>'
+        f'<a href="{section}{attr(item["slug"])}.html">{escape(item["hero"])}</a><br>'
         for item in related if item
     )
     associated_hidden = '' if related_links else ' hidden'
+
+    def figure(image_id, artwork_mode, caption=""):
+        src = artwork(student, artwork_mode)
+        alt = student["hero"] + (" AI reference sheet" if artwork_mode == "ai" else " portrait")
+        style = "reference-sheet" if artwork_mode == "ai" else "original-portrait"
+        label = f"<figcaption>{caption}</figcaption>" if caption else ""
+        return (f'<figure class="artwork {style}">'
+                f'<a id="{image_id}-link" href="{attr(quote(src, safe="/"))}" target="_blank" rel="noopener">'
+                f'<img id="{image_id}" src="{attr(quote(src, safe="/"))}" alt="{attr(alt)}"></a>'
+                f'{label}</figure>')
+
+    if gm:
+        figures = figure("portrait", "original", "Non-AI artwork") + figure("ai-portrait", "ai", "AI reference sheet")
+    else:
+        figures = figure("portrait", mode)
+
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -51,25 +82,23 @@ def page(student, url, relative_base, gm=False, gallery=False):
 {image_tags.rstrip()}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="artwork.css">
 </head>
-<body>
-  <table width="100%">
-    <tr>
-      <td width="35%" valign="top">
-        <form id="students"></form>
-      </td>
-      <td valign="top">
-        <img id="portrait" height="600" alt="">
-        <h1 id="hero"></h1>
-        <p>Power: <span id="power"></span></p>
-        <p>Name: <span id="real-name"></span></p>
-        <p><i id="playbook"></i></p>
-{('        ' + quotes) if quotes else ''}
-        <section id="associated"{associated_hidden}><h2>Associated Characters</h2><div id="associated-links">{related_links}</div></section>
-      </td>
-    </tr>
-  </table>
-
+<body data-mode="{mode}" data-section="{section}">
+  <main class="browser">
+    <div class="sidebar">
+      <form id="students"></form>
+    </div>
+    <div class="character">
+      <div class="artworks{' dual' if gm else ''}">{figures}</div>
+      <h1 id="hero"></h1>
+      <p>Power: <span id="power"></span></p>
+      <p>Name: <span id="real-name"></span></p>
+      <p><i id="playbook"></i></p>
+{('      ' + quotes) if quotes else ''}
+      <section id="associated"{associated_hidden}><h2>Associated Characters</h2><div id="associated-links">{related_links}</div></section>
+    </div>
+  </main>
   <script src="{'gm/' if gm else ''}students.js"></script>
   <script src="app.js"></script>
 </body>
@@ -77,36 +106,46 @@ def page(student, url, relative_base, gm=False, gallery=False):
 '''
 
 
-(ROOT / "students.js").write_text(
-    "window.students = " + json.dumps(
-        [{key: value for key, value in student.items() if key not in ("worst", "best")}
-         for student in STUDENTS], ensure_ascii=False
-    ) + ";\n"
-)
-(ROOT / "index.html").write_text(page(STUDENTS[0], BASE_URL, "./", gallery=True))
-directory = ROOT / "students"
-directory.mkdir(exist_ok=True)
-for student in STUDENTS:
-    url = BASE_URL + "students/" + student["slug"] + ".html"
-    (directory / (student["slug"] + ".html")).write_text(page(student, url, "../"))
+def write_page(path, url, base, mode, section, student, gallery=False):
+    target = ROOT / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(page(student, url, base, mode, section, gallery), encoding="utf-8")
 
-spacer = ROOT / "X1"
-spacer.mkdir(exist_ok=True)
-(spacer / "index.html").write_text(page(STUDENTS[0], BASE_URL + "X1/", "../", gallery=True))
-spacer_students = spacer / "students"
-spacer_students.mkdir(exist_ok=True)
-for student in STUDENTS:
-    url = BASE_URL + "X1/students/" + student["slug"] + ".html"
-    (spacer_students / (student["slug"] + ".html")).write_text(page(student, url, "../../"))
 
-gm_directory = ROOT / "gm"
-gm_directory.mkdir(exist_ok=True)
-(gm_directory / "students.js").write_text(
-    "window.students = " + json.dumps(STUDENTS, ensure_ascii=False) + ";\n"
-)
-(gm_directory / "index.html").write_text(page(STUDENTS[0], BASE_URL + "gm/", "../", gm=True))
-gm_students = gm_directory / "students"
-gm_students.mkdir(exist_ok=True)
-for student in STUDENTS:
-    url = BASE_URL + "gm/students/" + student["slug"] + ".html"
-    (gm_students / (student["slug"] + ".html")).write_text(page(student, url, "../../", gm=True))
+def generate():
+    # Ensure browser data and pre-rendered previews agree even if a mapped file is removed.
+    records = [
+        {**student,
+         "portrait": artwork(student, "original").removeprefix("portraits/"),
+         "ai_portrait": student.get("ai_portrait") if artwork(student, "ai") != PLACEHOLDER else None}
+        for student in STUDENTS
+    ]
+    (ROOT / "students.js").write_text(
+        "window.students = " + json.dumps(
+            [{key: value for key, value in student.items() if key not in ("worst", "best")}
+             for student in records], ensure_ascii=False
+        ) + ";\n", encoding="utf-8"
+    )
+    (ROOT / "gm").mkdir(exist_ok=True)
+    (ROOT / "gm/students.js").write_text(
+        "window.students = " + json.dumps(records, ensure_ascii=False) + ";\n", encoding="utf-8"
+    )
+
+    # Preserve the existing root and X1 player URLs, and add a separate AI route.
+    for prefix, mode, section in (
+        ("", "original", "X1/students/"),
+        ("X1/", "original", "X1/students/"),
+        ("ai/", "ai", "ai/students/"),
+        ("gm/", "gm", "gm/students/"),
+    ):
+        base = "../" if prefix else "./"
+        write_page(prefix + "index.html", BASE_URL + prefix, base, mode, section,
+                   STUDENTS[0], gallery=mode != "gm")
+        for student in STUDENTS:
+            path = prefix + "students/" + student["slug"] + ".html"
+            write_page(path, BASE_URL + path, "../" + base if prefix else "../",
+                       mode, section, student)
+
+
+if __name__ == "__main__":
+    generate()

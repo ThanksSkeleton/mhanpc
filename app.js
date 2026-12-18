@@ -1,8 +1,34 @@
 const students = window.students;
 const list = document.getElementById('students');
 const base = document.querySelector('base').href;
-const gm = location.pathname.includes('/gm/');
-const section = gm ? 'gm/students/' : 'X1/students/';
+const mode = document.body.dataset.mode;
+const gm = mode === 'gm';
+const section = document.body.dataset.section;
+const placeholder = 'portraits/placeholder.svg';
+
+function artwork(student, artworkMode) {
+  if (artworkMode === 'ai') {
+    return student.ai_portrait ? 'ai_portraits/' + student.ai_portrait : placeholder;
+  }
+  return student.portrait ? 'portraits/' + student.portrait : placeholder;
+}
+
+function displayArtwork(student, artworkMode, id) {
+  const image = document.getElementById(id);
+  const link = document.getElementById(id + '-link');
+  const fallback = new URL(placeholder, base).href;
+  const src = new URL(artwork(student, artworkMode), base).href;
+  image.alt = student.hero + (artworkMode === 'ai' ? ' AI reference sheet' : ' portrait');
+  image.onerror = () => {
+    if (image.src !== fallback) {
+      image.src = fallback;
+      link.href = fallback;
+    }
+  };
+  image.src = src;
+  link.href = src;
+  return image;
+}
 const radios = [];
 const bySlug = new Map(students.map(student => [student.slug, student]));
 
@@ -11,10 +37,9 @@ function select(student) {
   show(student);
 }
 
-function show(student, updateMetadata = true) {
-  const portrait = document.getElementById('portrait');
-  portrait.src = new URL('portraits/' + student.portrait, base).href;
-  portrait.alt = student.hero + ' portrait';
+function show(student) {
+  const portrait = displayArtwork(student, mode === 'ai' ? 'ai' : 'original', 'portrait');
+  if (gm) displayArtwork(student, 'ai', 'ai-portrait');
   const hero = document.getElementById('hero');
   hero.textContent = student.hero;
   if (student.alternate) {
@@ -47,14 +72,16 @@ function show(student, updateMetadata = true) {
     document.getElementById('quotes').hidden = !(student.worst && student.best);
   }
 
-  if (updateMetadata) {
-    document.title = student.hero + ' | MHA NPCs';
-    const description = `${student.real} · ${student.playbook}\nPower: ${student.power}` +
+  {
+    const gallery = !gm && isGalleryUrl();
+    document.title = gallery ? 'Masks MHA NPC Gallery' : student.hero + ' | MHA NPCs';
+    const description = gallery ? 'Browse the Masks MHA NPC Gallery.' :
+      `${student.real} · ${student.playbook}\nPower: ${student.power}` +
       (gm && student.worst && student.best ? `\n${student.worst} → ${student.best}` : '');
     document.querySelector('meta[name="description"]').content = description;
     document.querySelector('meta[property="og:title"]').content = document.title;
     document.querySelector('meta[property="og:description"]').content = description;
-    document.querySelector('meta[property="og:url"]').content = new URL(section + student.slug + '.html', base).href;
+    document.querySelector('meta[property="og:url"]').content = new URL(location.pathname, base).href;
     const imageMeta = document.querySelector('meta[property="og:image"]');
     if (imageMeta) imageMeta.content = portrait.src;
     const imageAltMeta = document.querySelector('meta[property="og:image:alt"]');
@@ -106,9 +133,8 @@ function studentFromUrl() {
 }
 
 function isGalleryUrl() {
-  const root = new URL('.', base).pathname;
-  return location.pathname === root || location.pathname === root + 'X1/';
+  return !/\/students\/[^/]+\.html$/.test(location.pathname);
 }
 
-window.addEventListener('popstate', () => show(studentFromUrl(), !isGalleryUrl()));
-show(studentFromUrl(), !isGalleryUrl());
+window.addEventListener('popstate', () => show(studentFromUrl()));
+show(studentFromUrl());

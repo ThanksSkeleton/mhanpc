@@ -1,0 +1,26 @@
+.browser {
+  display: grid;
+  grid-template-columns: minmax(14rem, 35%) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.character { min-width: 0; }
+.artworks { display: flex; gap: 1rem; align-items: flex-start; }
+.artwork { margin: 0; min-width: 0; max-width: 100%; }
+.artwork a { display: block; }
+.artwork img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+}
+.artwork figcaption { margin-top: .4rem; font-weight: bold; }
+.dual .original-portrait { flex: 1 1 30%; }
+.dual .reference-sheet { flex: 2 1 70%; }
+@media (max-width: 850px) {
+  .browser { grid-template-columns: minmax(0, 1fr); }
+  .artworks.dual { flex-direction: column; }
+  .dual .artwork { flex: none; }
+}

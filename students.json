@@ -38,7 +38,7 @@
   {
     "hero": "Polarity",
     "real": "Thomas Wight",
-    "power": "Magnetokenisis",
+    "power": "Magnetokinesis",
     "playbook": "Nova",
     "worst": "You're ants",
     "best": "We cover each other",
@@ -91,31 +91,20 @@
     "power": "Imp Bots",
     "playbook": "Brain",
     "worst": "Not my problem",
-    "best": "I have a responsiblity",
+    "best": "I have a responsibility",
     "portrait": "Haruto_Clockwork.PNG",
     "slug": "clockwork",
     "rating": 2
   },
   {
-    "hero": "Anchor",
+    "hero": "Badger",
     "real": "Ren Nakamura",
     "power": "Slowtime Distortion",
     "playbook": "Transformed",
     "worst": "Leave me alone",
     "best": "I'm with you all",
-    "portrait": "Ren_Anchor.PNG",
-    "slug": "anchor",
-    "rating": 2
-  },
-  {
-    "hero": "Deja Vu",
-    "real": "Adam Rogers",
-    "power": "Do-Over + Precog Punch",
-    "playbook": "Newborn",
-    "worst": "Ethics? I don't understand",
-    "best": "I'll remember you",
-    "portrait": "Adam_Deja_Vu.PNG",
-    "slug": "deja-vu",
+    "portrait": "Ren_Badger.PNG",
+    "slug": "badger",
     "rating": 2
   },
   {
@@ -185,6 +174,18 @@
     "portrait": "Jacob_Ascend.PNG",
     "slug": "ascend",
     "rating": 1
+  },
+  {
+    "hero": "Deja Vu",
+    "real": "Adam Rogers",
+    "power": "Do-Over + Precog Punch",
+    "playbook": "Newborn",
+    "worst": "Ethics? I don't understand",
+    "best": "I'll remember you",
+    "portrait": "Adam_Deja_Vu.PNG",
+    "slug": "deja-vu",
+    "rating": 2,
+    "category": "other"
   },
   {
     "hero": "Killshot",

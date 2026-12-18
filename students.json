@@ -176,6 +176,18 @@
     "rating": 1
   },
   {
+    "hero": "Pyre",
+    "real": "Ambrose Gordon",
+    "power": "Cauterizing Flames, Scorching Evolution",
+    "playbook": "Newborn",
+    "portrait": "placeholder.svg",
+    "slug": "pyre",
+    "rating": 1,
+    "associated": [
+      "deja-vu"
+    ]
+  },
+  {
     "hero": "Deja Vu",
     "real": "Adam Rogers",
     "power": "Do-Over + Precog Punch",
@@ -185,7 +197,10 @@
     "portrait": "Adam_Deja_Vu.PNG",
     "slug": "deja-vu",
     "rating": 2,
-    "category": "other"
+    "category": "other",
+    "associated": [
+      "pyre"
+    ]
   },
   {
     "hero": "Killshot",

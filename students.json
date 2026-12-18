@@ -1,23 +1,5 @@
 [
   {
-    "hero": "Phosphorea",
-    "real": "Hannah Brooks",
-    "playbook": "Seeker",
-    "worst": "You're deaf to the universe",
-    "best": "I'm glad to be the translator",
-    "portrait": "Hanna_Phosphorea.PNG",
-    "slug": "phosphorea",
-    "rating": 3,
-    "ai_portrait": "Phosphorea.png",
-    "quirks": [
-      {
-        "name": "Sympathetic Sprouts",
-        "description": "an animate fern and fungus spore network that Phosphorea can physically control and percieve through",
-        "gadget": false
-      }
-    ]
-  },
-  {
     "hero": "Diving Belle",
     "real": "Wendy Volis",
     "playbook": "Protege",
@@ -99,6 +81,11 @@
         "name": "Rocket Boots",
         "description": "Limited use flight.",
         "gadget": true
+      },
+      {
+        "name": "Sonic Grenades",
+        "description": "A deafening blast of sound knocks back or disorients.",
+        "gadget": true
       }
     ],
     "premade": {
@@ -109,7 +96,7 @@
       "moves": [
         {
           "name": "No Powers and Not Enough Training",
-          "choice": "Phase Daggers"
+          "choice": "Sonic Grenades"
         },
         {
           "name": "Wont Let you Down"
@@ -383,8 +370,8 @@
         "gadget": false
       },
       {
-        "name": "Landslide Stance",
-        "description": "Martial arts style emphasizing powerful kicks.",
+        "name": "Landslide",
+        "description": "A mystical martial arts style powered by mutant powers, emphasizing powerful kicks.",
         "gadget": false
       }
     ]
@@ -404,6 +391,24 @@
       {
         "name": "Bone Missiles",
         "description": "Salvo's fingers detach, lose their flesh, and become directed piercing missiles. Fingers regrow over time.",
+        "gadget": false
+      }
+    ]
+  },
+  {
+    "hero": "Phosphorea",
+    "real": "Hannah Brooks",
+    "playbook": "Seeker",
+    "worst": "You're deaf to the universe",
+    "best": "I'm glad to be the translator",
+    "portrait": "Hanna_Phosphorea.PNG",
+    "slug": "phosphorea",
+    "rating": 1,
+    "ai_portrait": "Phosphorea.png",
+    "quirks": [
+      {
+        "name": "Sympathetic Sprouts",
+        "description": "an animate fern and fungus spore network that Phosphorea can physically control and percieve through",
         "gadget": false
       }
     ]
@@ -465,12 +470,12 @@
     "quirks": [
       {
         "name": "Cauterizing Flames",
-        "description": null,
+        "description": "Fire that can harm, but can also seal wounds and stabilize the injured.",
         "gadget": false
       },
       {
         "name": "Scorching Evolution",
-        "description": null,
+        "description": "Pyre's body and flame quirk alter themselves based on the environment. When fully unleashed, his mind is also affected.",
         "gadget": false
       }
     ]
@@ -521,7 +526,7 @@
     "quirks": [
       {
         "name": "Do-Over",
-        "description": "Deja Vu sends his current memories 10 minutes back in time so he can make other choices. Everyone gets a strong sense of deja vu. Limited use.",
+        "description": "Deja Vu sends his current memories 10 minutes back in time so he can make other choices. Causally connected individuals in the nearby area get a strong sense of deja vu. Limited use.",
         "gadget": false
       },
       {
@@ -598,7 +603,7 @@
     "quirks": [
       {
         "name": "Octostance",
-        "description": "Grapple multiple opponents at once or throttle and overpower even strong enemies.",
+        "description": "A mystical martial art powered by mutant powers. Grapple multiple opponents at once or throttle and overpower even strong enemies.",
         "gadget": false
       }
     ]
@@ -650,13 +655,6 @@
     "slug": "anode",
     "hero": "Anode",
     "real": "Quade Quantum",
-    "category": "other",
-    "draft": true,
-    "quirks": []
-  },
-  {
-    "slug": "electrode",
-    "hero": "Electrode",
     "category": "other",
     "draft": true,
     "quirks": [

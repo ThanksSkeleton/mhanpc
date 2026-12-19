@@ -93,13 +93,17 @@
         "drives":{"$ref":"#/$defs/choiceList"},
         "flares":{"$ref":"#/$defs/choiceList"},
         "audience":{"$ref":"#/$defs/audience"},
-        "legacy_members":{"$ref":"#/$defs/legacyMembers"}
+        "legacy_members":{"$ref":"#/$defs/legacyMembers"},
+        "shame":{"enum":["Prototype AI","Cosmic Phenomenon","Catastrophic Weapon","Dangerous Chemical","Living Monstrosity","Altered Former Ally"]},
+        "bulls_heart_role":{"enum":["Defender","Listener","Friend","Enabler"]}
       }
     },
     "character": {
       "type":"object",
       "additionalProperties":false,
-      "required":["hero","real","playbook","portrait","slug","quirks"],
+      "required":["hero","playbook","portrait","slug","quirks"],
+      "if":{"properties":{"category":{"const":"students"}}},
+      "then":{"required":["real"]},
       "properties":{
         "hero":{"$ref":"#/$defs/nonempty"},
         "alternate":{"$ref":"#/$defs/nonempty"},

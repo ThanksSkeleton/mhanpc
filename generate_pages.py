@@ -1,6 +1,7 @@
 """Generate static browser pages and mode-specific Discord previews."""
 
 import json
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -26,6 +27,12 @@ STUDENTS = [gallery_record(record) for record in RECORDS if not record.get("draf
 PLACEHOLDER = "portraits/placeholder.svg"
 
 
+def versioned_asset(path):
+    """Use a new URL whenever the referenced file's contents change."""
+    digest = sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+    return f"{path}?v={digest}"
+
+
 def artwork(student, mode):
     field, directory = ("ai_portrait", "ai_portraits/") if mode == "ai" else ("portrait", "portraits/")
     filename = student.get(field)
@@ -40,12 +47,13 @@ def preview_artwork(student, mode):
 
 def page(student, url, relative_base, mode="original", section="X1/students/", gallery=False):
     gm = mode == "gm"
+    data_script = "gm/students.js" if gm else "students.js"
     restricted = "justification" in student
     title = "Masks MHA NPC Gallery" if gallery else f"{student.get('hero', student['playbook'])} | MHA NPCs"
     description = (
         "Browse the Masks MHA NPC Gallery."
         if gallery else student["justification"] if restricted
-        else f"{student['real']} · {student['playbook']}\nPower: {student['power']}"
+        else f"{' · '.join(filter(None, (student.get('real'), student['playbook'])))}\nQuirks: {student['power']}"
     )
     if gm and not gallery and student.get('worst') and student.get('best'):
         description += f"\n{student['worst']} → {student['best']}"
@@ -68,6 +76,10 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
         for item in related if item
     )
     associated_hidden = '' if related_links else ' hidden'
+    quirk_lines = "".join(
+        f'<p><b>{escape(quirk["name"])}:</b> {escape(quirk.get("description") or "")}</p>'
+        for quirk in student.get("quirks", [])
+    )
 
     def figure(image_id, artwork_mode, caption=""):
         src = artwork(student, artwork_mode)
@@ -101,7 +113,7 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
 {image_tags.rstrip()}
   <meta name="twitter:card" content="{'summary' if restricted else 'summary_large_image'}">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="artwork.css">
+  <link rel="stylesheet" href="{versioned_asset('artwork.css')}">
 </head>
 <body data-mode="{mode}" data-section="{section}">
   <main class="browser">
@@ -113,16 +125,16 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
       <div id="character-details"{' hidden' if restricted else ''}>
       <div class="artworks{' dual' if gm else ''}">{figures}</div>
       <h1 id="hero"></h1>
-      <p>Power: <span id="power"></span></p>
-      <p>Name: <span id="real-name"></span></p>
+      <div id="quirks" class="quirks">{quirk_lines}</div>
+      <p id="real-name-row"{'' if student.get('real') else ' hidden'}>Name: <span id="real-name"></span></p>
       <p><i id="playbook"></i></p>
 {('      ' + quotes) if quotes else ''}
       <section id="associated"{associated_hidden}><h2>Associated Characters</h2><div id="associated-links">{related_links}</div></section>
       </div>
     </div>
   </main>
-  <script src="{'gm/' if gm else ''}students.js"></script>
-  <script src="app.js"></script>
+  <script src="{versioned_asset(data_script)}"></script>
+  <script src="{versioned_asset('app.js')}"></script>
 </body>
 </html>
 '''

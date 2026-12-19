@@ -43,7 +43,7 @@ function updateMetadata(student, portrait) {
   document.title = gallery ? 'Masks MHA NPC Gallery' : (student.hero || student.playbook) + ' | MHA NPCs';
   const description = gallery ? 'Browse the Masks MHA NPC Gallery.' :
     restricted ? student.justification :
-    `${student.real} · ${student.playbook}\nPower: ${student.power}` +
+    `${[student.real, student.playbook].filter(Boolean).join(' · ')}\nQuirks: ${student.power}` +
     (gm && student.worst && student.best ? `\n${student.worst} → ${student.best}` : '');
   document.querySelector('meta[name="description"]').content = description;
   document.querySelector('meta[property="og:title"]').content = document.title;
@@ -85,8 +85,17 @@ function show(student) {
     alternate.textContent = student.alternate;
     hero.append(' [', alternate, ']');
   }
-  document.getElementById('power').textContent = student.power;
-  document.getElementById('real-name').textContent = student.real;
+  const quirks = document.getElementById('quirks');
+  quirks.replaceChildren();
+  for (const quirk of student.quirks || []) {
+    const line = document.createElement('p');
+    const name = document.createElement('b');
+    name.textContent = quirk.name + ':';
+    line.append(name, ' ' + (quirk.description || ''));
+    quirks.append(line);
+  }
+  document.getElementById('real-name').textContent = student.real || '';
+  document.getElementById('real-name-row').hidden = !student.real;
   document.getElementById('playbook').textContent = student.playbook;
   const associated = document.getElementById('associated');
   const associatedLinks = document.getElementById('associated-links');

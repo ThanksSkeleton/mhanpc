@@ -5,6 +5,8 @@
   align-items: start;
 }
 .character { min-width: 0; }
+.quirks { margin-block: 1em; }
+.quirks p { margin: .35em 0; }
 .artworks { display: flex; gap: 1rem; align-items: flex-start; }
 .artwork { margin: 0; min-width: 0; max-width: 100%; }
 .artwork a { display: block; }

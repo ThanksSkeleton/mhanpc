@@ -244,7 +244,7 @@
   },
   {
     "hero": "Inversion",
-    "real": "Kato Nakamura",
+    "real": "Kato Suzuki",
     "playbook": "Delinquent",
     "worst": "I hear your fear and I like it",
     "best": "That's my empathy",
@@ -279,7 +279,7 @@
   },
   {
     "hero": "Clockwork",
-    "real": "Haruto Sato",
+    "real": "Yukiko Sato",
     "playbook": "Brain",
     "worst": "Not my problem",
     "best": "I have a responsibility",
@@ -293,7 +293,25 @@
         "description": "Create robots from nothing. Bots are disel powered and have radio and remote controls.",
         "gadget": false
       }
-    ]
+    ],
+    "premade": {
+      "label_bonus": {
+        "label": "Danger",
+        "amount": 1
+      },
+      "moves": [
+        {
+          "name": "Logical Angle"
+        },
+        {
+          "name": "Mission Debrief"
+        },
+        {
+          "name": "Always Prepared"
+        }
+      ],
+      "shame": "Dangerous Chemical"
+    }
   },
   {
     "hero": "Badger",
@@ -311,7 +329,24 @@
         "description": "Creates a fixed aura bubble around himself that slows time for everyone in the bubble, except himself.",
         "gadget": false
       }
-    ]
+    ],
+    "premade": {
+      "label_bonus": {
+        "label": "Mundane",
+        "amount": 1
+      },
+      "moves": [
+        {
+          "name": "I Am Not My Body"
+        },
+        {
+          "name": "Coming for You"
+        },
+        {
+          "name": "Wish I Could Be"
+        }
+      ]
+    }
   },
   {
     "hero": "Ascend",
@@ -326,10 +361,25 @@
     "quirks": [
       {
         "name": "Hyper Balloon",
-        "description": "Ascend inflates himself to a titanic size. He becomes vary durable in this state and can smash people and objects flat.",
+        "description": "Ascend inflates himself to a titanic size. In this state, he becomes very durable and buoyant, can fly, and can smash people and objects flat.",
         "gadget": false
       }
-    ]
+    ],
+    "premade": {
+      "label_bonus": {
+        "label": "Savior",
+        "amount": 1
+      },
+      "moves": [
+        {
+          "name": "In a China Shop"
+        },
+        {
+          "name": "Punch Everyone"
+        }
+      ],
+      "bulls_heart_role": "Enabler"
+    }
   },
   {
     "hero": "Finale",

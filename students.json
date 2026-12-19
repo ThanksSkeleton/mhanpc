@@ -15,7 +15,12 @@
     "quirks": [
       {
         "name": "Aqua Surge",
-        "description": "A firehose like blast of water. When used underwater, much stronger. Belle can breathe and swim freely underwater.",
+        "description": "A firehose like blast of water. When used underwater, much stronger.",
+        "gadget": false
+      },
+      {
+        "name": "Aquatic",
+        "description": "Belle can breathe and swim freely underwater.",
         "gadget": false
       },
       {
@@ -328,6 +333,11 @@
         "name": "Slowtime Distortion",
         "description": "Creates a fixed aura bubble around himself that slows time for everyone in the bubble, except himself.",
         "gadget": false
+      },
+      {
+        "name": "Incompressible",
+        "description": "Badger is incredibly strong and durable.",
+        "gadget": false
       }
     ],
     "premade": {
@@ -623,7 +633,7 @@
     ]
   },
   {
-    "hero": "Doctor Quantum",
+    "hero": "Dr. Quinten Quantum",
     "real": "Quinten Quantum",
     "playbook": "Legacy",
     "portrait": "Quinten_Doctor_Quantum.PNG",
@@ -635,7 +645,7 @@
     "quirks": [
       {
         "name": "Infinite Elasticity",
-        "description": "Doctor Quantums's limbs stretch and extend.",
+        "description": "Dr. Quinten Quantum's limbs stretch and extend.",
         "gadget": false
       }
     ]

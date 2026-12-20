@@ -165,11 +165,6 @@
         "gadget": false
       },
       {
-        "name": "Wings",
-        "description": "Wings that grant flight.",
-        "gadget": false
-      },
-      {
         "name": "Golden Gun",
         "description": "A beam pistol that damages only transparent materials.",
         "gadget": true

@@ -107,8 +107,13 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
         sheet_style = f'  <link rel="stylesheet" href="{versioned_asset("sheet.css")}">\n'
         sheet_scripts = ''.join(f'  <script src="{versioned_asset(script)}"></script>\n'
                                 for script in ('ai-sheets.js', 'sheet-viewer.js'))
+        profile_start = '      <div id="character-profile">\n'
+        profile_end = '      </div>\n'
+        real_name_label = '<span class="real-name-label">Name: </span>'
     else:
         sheet_style = sheet_scripts = ''
+        profile_start = profile_end = ''
+        real_name_label = 'Name: '
     if mode == "ai":
         figures = sheet_slot
     else:
@@ -143,13 +148,13 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
       <p id="justification" class="restricted"{'' if restricted else ' hidden'}>{escape(student.get("justification", ""))}</p>
       <div id="character-details"{' hidden' if restricted else ''}>
       <div class="artworks{' dual' if gm else ''}">{figures}</div>
-      <h1 id="hero"></h1>
+{profile_start}      <h1 id="hero"></h1>
       <div id="quirks" class="quirks">{quirk_lines}</div>
-      <p id="real-name-row"{'' if student.get('real') else ' hidden'}>Name: <span id="real-name"></span></p>
+      <p id="real-name-row"{'' if student.get('real') else ' hidden'}>{real_name_label}<span id="real-name"></span></p>
       <p id="playbook-row"{'' if student.get('playbook') else ' hidden'}><i id="playbook"></i></p>
 {('      ' + quotes) if quotes else ''}
       <section id="associated"{associated_hidden}><h2>Associated Characters</h2><div id="associated-links">{related_links}</div></section>
-      </div>
+{profile_end}      </div>
     </div>
   </main>
   <dialog id="artwork-lightbox" aria-label="Enlarged artwork">

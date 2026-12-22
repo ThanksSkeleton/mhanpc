@@ -1,5 +1,60 @@
 .sheet-slot { min-width: 0; max-width: 100%; }
 .dual .sheet-slot { flex: 2 1 70%; }
+.artworks:has(#ai-sheet-view:not([hidden])) > .sheet-slot { width: 100%; flex: none; }
+.artworks.dual:has(#ai-sheet-view:not([hidden])) { flex-direction: column; }
+.artworks.dual:has(#ai-sheet-view:not([hidden])) > .sheet-slot { order: -1; }
+.sheet-character-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(.85rem, 2.2vw, 1.65rem);
+}
+.sheet-character-grid > #character-profile {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(.8rem, 2vw, 1.25rem);
+  border: 1px solid #d4d8d5;
+  border-radius: .65rem;
+  font: 1rem/1.48 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.sheet-character-grid #hero {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+  line-height: 1.1;
+}
+.sheet-character-grid #real-name-row { margin: .3rem 0 0; font-size: 1.1rem; font-weight: 650; }
+.sheet-character-grid .real-name-label { display: none; }
+.sheet-character-grid #playbook-row { margin: .4rem 0 .9rem; color: #46504a; }
+.sheet-character-grid .quirks { margin: .7rem 0 0; }
+.sheet-character-grid .quirks p + p { margin-top: .55rem; }
+.sheet-character-grid #associated { margin-top: .9rem; }
+.sheet-character-grid #associated h2 { margin: 0 0 .2rem; font-size: 1rem; }
+.sheet-character-grid figcaption { margin: 0 0 .2rem; }
+.sheet-details { display: grid; min-width: 0; gap: .7rem; }
+.sheet-turnaround { min-width: 0; }
+.sheet-turnaround .sheet-scroll a { margin-inline: auto; }
+.sheet-carousel-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .45rem;
+  text-align: center;
+  font: 650 .95rem/1.3 system-ui, sans-serif;
+}
+.sheet-carousel-controls button {
+  width: 2.55rem;
+  height: 2.55rem;
+  padding: 0;
+  border: 1px solid #7f8983;
+  border-radius: .4rem;
+  background: #fefefe;
+  color: #202822;
+  font: 1.55rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.sheet-carousel-controls button:hover { background: #edf0ee; }
 .sheet-views {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -89,5 +144,5 @@
   .artworks.dual > .sheet-slot { width: 100%; }
 }
 @media (max-width: 600px) {
-  .sheet-views { grid-template-columns: minmax(0, 1fr); }
+  .sheet-views, .sheet-character-grid { grid-template-columns: minmax(0, 1fr); }
 }

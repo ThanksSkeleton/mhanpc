@@ -7,6 +7,7 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import struct
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from urllib.parse import quote
@@ -119,7 +120,7 @@ def accepted_revision(root, student):
         manifest = validate(files, slug)
         source = (root / "ai_portraits" / student["ai_portrait"]).read_bytes()
         require(source == files["source.png"], "The current full sheet changed and needs a fresh review.")
-        require(digest(files["manifest.json"]) == revision, "The revision manifest changed.")
+        require(digest(files["source.png"]) == revision, "The revision source hash changed.")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         print(f"AI sheet {slug}: {error} Showing the full sheet.")
         return None
@@ -165,27 +166,31 @@ def install_revision(archive, root=ROOT):
     require(student is not None, "Choose a published character with an AI sheet.")
     validate(files, slug)
 
-    revision = digest(files["manifest.json"])
+    revision = digest(files["source.png"])
     folder = root / "ai_slices" / slug
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / revision
-    if not target.exists():
+
+    lock = os.open(folder, os.O_RDONLY)
+    try:
+        flock(lock, LOCK_EX)
         with TemporaryDirectory(dir=folder) as staging:
             staged = Path(staging) / "revision"
             staged.mkdir()
             for name, content in files.items():
                 (staged / name).write_bytes(content)
+            backup = Path(staging) / "previous"
+            if target.exists():
+                target.rename(backup)
             try:
                 staged.rename(target)
             except OSError:
-                if not target.is_dir():
-                    raise
-    require(all(files[file] == (target / file).read_bytes() for file in FILES),
-            "The existing revision contains different files.")
+                if backup.exists():
+                    backup.rename(target)
+                raise
+            if backup.exists():
+                shutil.rmtree(backup)
 
-    lock = os.open(folder, os.O_RDONLY)
-    try:
-        flock(lock, LOCK_EX)
         source = root / "ai_portraits" / student["ai_portrait"]
         previous = source.read_bytes() if source.is_file() else None
         changed = previous != files["source.png"]

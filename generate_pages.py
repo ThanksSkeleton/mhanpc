@@ -49,11 +49,14 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
     gm = mode == "gm"
     data_script = "gm/students.js" if gm else "students.js"
     restricted = "justification" in student
-    title = "Masks MHA NPC Gallery" if gallery else f"{student.get('hero', student['playbook'])} | MHA NPCs"
+    name = student.get("hero") or student["playbook"]
+    title = "Masks MHA NPC Gallery" if gallery else f"{name} | MHA NPCs"
+    subtitle = " · ".join(filter(None, (student.get("real"), student.get("playbook"))))
+    powers = f"Quirks: {student['power']}" if student.get("power") else ""
     description = (
         "Browse the Masks MHA NPC Gallery."
         if gallery else student["justification"] if restricted
-        else f"{' · '.join(filter(None, (student.get('real'), student['playbook'])))}\nQuirks: {student['power']}"
+        else "\n".join(filter(None, (subtitle, powers))) or name
     )
     if gm and not gallery and student.get('worst') and student.get('best'):
         description += f"\n{student['worst']} → {student['best']}"
@@ -93,10 +96,13 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
                 f'<img id="{image_id}"{src_attr} alt="{attr(alt)}"></a>'
                 f'{label}</figure>')
 
-    if gm:
-        figures = figure("portrait", "original", "Non-AI artwork") + figure("ai-portrait", "ai", "AI reference sheet")
+    if mode == "ai":
+        figures = figure("portrait", "ai")
     else:
-        figures = figure("portrait", mode)
+        portrait = figure("portrait", "original", "Non-AI artwork" if gm else "")
+        figures = f'<div class="original-artworks">{portrait}<div id="visual-aids"></div></div>'
+        if gm:
+            figures += figure("ai-portrait", "ai", "AI reference sheet")
 
     return f'''<!doctype html>
 <html lang="en">
@@ -127,12 +133,18 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
       <h1 id="hero"></h1>
       <div id="quirks" class="quirks">{quirk_lines}</div>
       <p id="real-name-row"{'' if student.get('real') else ' hidden'}>Name: <span id="real-name"></span></p>
-      <p><i id="playbook"></i></p>
+      <p id="playbook-row"{'' if student.get('playbook') else ' hidden'}><i id="playbook"></i></p>
 {('      ' + quotes) if quotes else ''}
       <section id="associated"{associated_hidden}><h2>Associated Characters</h2><div id="associated-links">{related_links}</div></section>
       </div>
     </div>
   </main>
+  <dialog id="artwork-lightbox" aria-label="Enlarged artwork">
+    <form method="dialog">
+      <button type="submit" aria-label="Close enlarged artwork" autofocus>×</button>
+    </form>
+    <img alt="">
+  </dialog>
   <script src="{versioned_asset(data_script)}"></script>
   <script src="{versioned_asset('app.js')}"></script>
 </body>

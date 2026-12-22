@@ -6,6 +6,9 @@
     "worst": "You have zero discipline",
     "best": "I can teach them",
     "portrait": "Wendy_Diving_Belle.PNG",
+    "visual_aids": [
+      {"file": "exo_example.jpeg", "alt": "Powered exoskeleton frame"}
+    ],
     "slug": "diving-belle",
     "rating": 3,
     "associated": [
@@ -73,6 +76,9 @@
     "worst": "I can't afford to fight fair",
     "best": "I need to set an example",
     "portrait": "Steve_Sandstorm.PNG",
+    "visual_aids": [
+      {"file": "flap cap.avif", "alt": "Cap with a neck flap"}
+    ],
     "slug": "sandstorm",
     "rating": 3,
     "ai_portrait": "Sandstorm.png",
@@ -121,7 +127,10 @@
     "playbook": "Nova",
     "worst": "You're ants",
     "best": "We cover each other",
-    "portrait": "Thomas_Polarize.PNG",
+    "portrait": "Trevor_Steelheart.PNG",
+    "visual_aids": [
+      {"file": "piped_blazer.webp", "alt": "Navy blazer with white piping"}
+    ],
     "slug": "polarity",
     "rating": 3,
     "associated": [
@@ -203,6 +212,9 @@
     "worst": "I should rule",
     "best": "The world belongs to everyone",
     "portrait": "Cassie_SuperPosition.png",
+    "visual_aids": [
+      {"file": "Fan_4.webp", "alt": "Blue suit with white gloves, boots, and belt"}
+    ],
     "slug": "superposition",
     "rating": 3,
     "associated": [
@@ -319,9 +331,15 @@
     "playbook": "Transformed",
     "worst": "Leave me alone",
     "best": "I'm with you all",
-    "portrait": "Ren_Badger.PNG",
+    "portrait": "hazmat.PNG",
+    "visual_aids": [
+      {"file": "badger.jpg", "alt": "Badger with black and white facial markings"}
+    ],
     "slug": "badger",
     "rating": 3,
+    "associated": [
+      "deja-vu"
+    ],
     "ai_portrait": "Badger.png",
     "quirks": [
       {
@@ -360,6 +378,10 @@
     "worst": "Just blow it up",
     "best": "Careful, they're here",
     "portrait": "Jacob_Ascend.PNG",
+    "visual_aids": [
+      {"file": "carrot top.jpg", "alt": "Carrot Top with long red curls"},
+      {"file": "macho man.avif", "alt": "Macho Man in sunglasses and a fringed wrestling costume"}
+    ],
     "slug": "ascend",
     "rating": 3,
     "ai_portrait": "Ascend.png",
@@ -457,6 +479,9 @@
     "worst": "You're deaf to the universe",
     "best": "I'm glad to be the translator",
     "portrait": "Hanna_Phosphorea.PNG",
+    "visual_aids": [
+      {"file": "cornette.jpg", "alt": "Cornette headdress"}
+    ],
     "slug": "phosphorea",
     "rating": 1,
     "ai_portrait": "Phosphorea.png",
@@ -473,6 +498,9 @@
     "real": "Becca Nostros",
     "playbook": "Innocent",
     "portrait": "Becca_Honeybee.PNG",
+    "visual_aids": [
+      {"file": "bee_cardiagn.PNG", "alt": "Yellow cardigan embroidered with bees"}
+    ],
     "slug": "honeybee",
     "rating": 1,
     "associated": [
@@ -496,7 +524,10 @@
     "hero": "Steelheart",
     "real": "Trevor Wight",
     "playbook": "Joined (Nova)",
-    "portrait": "Trevor_Steelheart.PNG",
+    "portrait": "Thomas_Polarize.PNG",
+    "visual_aids": [
+      {"file": "jacket.avif", "alt": "Purple-and-white varsity jacket"}
+    ],
     "slug": "steelheart",
     "rating": 1,
     "associated": [
@@ -515,7 +546,10 @@
     "hero": "Pyre",
     "real": "Ambrose Gordon",
     "playbook": "Newborn",
-    "portrait": "placeholder.svg",
+    "portrait": "Tokoyami.webp",
+    "visual_aids": [
+      {"file": "phoenix.jpeg", "alt": "Phoenix with flaming wings"}
+    ],
     "slug": "pyre",
     "rating": 1,
     "associated": [
@@ -568,7 +602,7 @@
   {
     "hero": "Deja Vu",
     "real": "Adam Rogers",
-    "playbook": "Newborn",
+    "playbook": "Caretaker",
     "worst": "Ethics? I don't understand",
     "best": "I'll remember you",
     "portrait": "Adam_Deja_Vu.PNG",
@@ -576,7 +610,8 @@
     "rating": 2,
     "category": "other",
     "associated": [
-      "pyre"
+      "pyre",
+      "badger"
     ],
     "quirks": [
       {
@@ -595,7 +630,7 @@
     "hero": "Killshot",
     "real": "Sakada Okada",
     "playbook": "Parent of Scion",
-    "portrait": "placeholder.svg",
+    "portrait": "Robin_hood.jpg",
     "slug": "killshot",
     "category": "other",
     "associated": [
@@ -613,7 +648,10 @@
     "hero": "Sovereign",
     "real": "Rebecca Nostros",
     "playbook": "Innocent (Villain)",
-    "portrait": "placeholder.svg",
+    "portrait": "old_woman.jpg",
+    "visual_aids": [
+      {"file": "Joseph_Stalin_official_portrait.jpg", "alt": "Joseph Stalin official portrait"}
+    ],
     "slug": "sovereign",
     "category": "other",
     "associated": [
@@ -623,24 +661,6 @@
       {
         "name": "Command",
         "description": "Psychically control anything.",
-        "gadget": false
-      }
-    ]
-  },
-  {
-    "hero": "Dr. Quinten Quantum",
-    "real": "Quinten Quantum",
-    "playbook": "Legacy",
-    "portrait": "Quinten_Doctor_Quantum.PNG",
-    "slug": "doctor-quantum",
-    "category": "other",
-    "associated": [
-      "superposition"
-    ],
-    "quirks": [
-      {
-        "name": "Infinite Elasticity",
-        "description": "Dr. Quinten Quantum's limbs stretch and extend.",
         "gadget": false
       }
     ]
@@ -664,16 +684,16 @@
     ]
   },
   {
-    "hero": "Pyra",
+    "hero": "Luce",
     "real": "Tonya Price",
     "playbook": "Teacher",
-    "portrait": "Tonya_Pyra.PNG",
-    "slug": "pyra",
+    "portrait": "Tonya_Luce.PNG",
+    "slug": "luce",
     "category": "other",
     "quirks": [
       {
         "name": "Foxfire",
-        "description": "Spread fuel-less light green fire that can emit or draw heat as Pyra chooses.",
+        "description": "Spread fuel-less light green fire that can emit or draw heat as Luce chooses.",
         "gadget": false
       }
     ]
@@ -694,10 +714,41 @@
     ]
   },
   {
+    "hero": "Principal X",
+    "slug": "principal-x",
+    "category": "other",
+    "quirks": []
+  },
+  {
+    "hero": "Dr. Quinten Quantum",
+    "real": "Quinten Quantum",
+    "subsection": "Quantum Quartet",
+    "portrait": "Quinten_Doctor_Quantum.PNG",
+    "visual_aids": [
+      {"file": "Fan_4.webp", "alt": "Blue Fantastic Four suit with white gloves, boots, and belt"}
+    ],
+    "slug": "doctor-quantum",
+    "category": "other",
+    "associated": [
+      "superposition"
+    ],
+    "quirks": [
+      {
+        "name": "Infinite Elasticity",
+        "description": "Dr. Quinten Quantum's limbs stretch and extend.",
+        "gadget": false
+      }
+    ]
+  },
+  {
     "slug": "quasimodo-quantum",
     "hero": "Quasimodo Quantum",
     "category": "other",
-    "draft": true,
+    "subsection": "Quantum Quartet",
+    "portrait": "sloth.PNG",
+    "visual_aids": [
+      {"file": "Fan_4.webp", "alt": "Blue Fantastic Four suit with white gloves, boots, and belt"}
+    ],
     "quirks": [
       {
         "name": "Q-Space Continuum",
@@ -711,7 +762,12 @@
     "hero": "Anode",
     "real": "Quade Quantum",
     "category": "other",
-    "draft": true,
+    "subsection": "Quantum Quartet",
+    "portrait": "Anode.PNG",
+    "visual_aids": [
+      {"file": "Van De Graph.jpg", "alt": "Van de Graaff generator"},
+      {"file": "Fan_4.webp", "alt": "Blue Fantastic Four suit with white gloves, boots, and belt"}
+    ],
     "quirks": [
       {
         "name": "Volt Form",
@@ -724,7 +780,12 @@
     "slug": "chaotica",
     "hero": "Chaotica",
     "category": "other",
-    "draft": true,
+    "subsection": "Quantum Quartet",
+    "playbook": "Villain",
+    "portrait": "HBC.png",
+    "visual_aids": [
+      {"file": "chaotica_suit.png", "alt": "Chaotica's suit"}
+    ],
     "quirks": [
       {
         "name": "Mirage Manifestation",

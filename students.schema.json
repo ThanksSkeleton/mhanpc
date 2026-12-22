@@ -101,9 +101,9 @@
     "character": {
       "type":"object",
       "additionalProperties":false,
-      "required":["hero","playbook","portrait","slug","quirks"],
+      "required":["hero","slug","quirks"],
       "if":{"properties":{"category":{"const":"students"}}},
-      "then":{"required":["real"]},
+      "then":{"required":["real","playbook","portrait"],"properties":{"quirks":{"minItems":1}}},
       "properties":{
         "hero":{"$ref":"#/$defs/nonempty"},
         "alternate":{"$ref":"#/$defs/nonempty"},
@@ -112,13 +112,27 @@
         "worst":{"$ref":"#/$defs/nonempty"},
         "best":{"$ref":"#/$defs/nonempty"},
         "portrait":{"$ref":"#/$defs/nonempty"},
+        "visual_aids":{"$ref":"#/$defs/visualAids"},
         "ai_portrait":{"$ref":"#/$defs/nonempty"},
         "slug":{"$ref":"#/$defs/slug"},
         "rating":{"type":"integer","minimum":1,"maximum":3},
         "category":{"enum":["students","other"]},
+        "subsection":{"$ref":"#/$defs/nonempty"},
         "associated":{"type":"array","items":{"$ref":"#/$defs/slug"},"uniqueItems":true},
-        "quirks":{"type":"array","items":{"$ref":"#/$defs/quirk"},"minItems":1},
+        "quirks":{"type":"array","items":{"$ref":"#/$defs/quirk"}},
         "premade":{"$ref":"#/$defs/premade"}
+      }
+    },
+    "visualAids": {
+      "type":"array",
+      "items":{
+        "type":"object",
+        "additionalProperties":false,
+        "required":["file","alt"],
+        "properties":{
+          "file":{"$ref":"#/$defs/nonempty"},
+          "alt":{"$ref":"#/$defs/nonempty"}
+        }
       }
     },
     "restrictedPlaybook": {
@@ -138,6 +152,8 @@
         "real":{"$ref":"#/$defs/nonempty"},
         "category":{"const":"other"},
         "draft":{"const":true},
+        "portrait":{"$ref":"#/$defs/nonempty"},
+        "visual_aids":{"$ref":"#/$defs/visualAids"},
         "quirks":{"type":"array","items":{"$ref":"#/$defs/quirk"}}
       }
     }

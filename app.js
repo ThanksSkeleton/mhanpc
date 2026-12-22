@@ -5,6 +5,21 @@ const mode = document.body.dataset.mode;
 const gm = mode === 'gm';
 const section = document.body.dataset.section;
 const placeholder = 'portraits/placeholder.svg';
+const lightbox = document.getElementById('artwork-lightbox');
+const enlargedArtwork = lightbox.querySelector('img');
+
+document.querySelector('.artworks').addEventListener('click', event => {
+  const link = event.target.closest('.artwork a[href]');
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  enlargedArtwork.alt = link.querySelector('img').alt;
+  enlargedArtwork.src = link.href;
+  lightbox.showModal();
+});
+
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox) lightbox.close();
+});
 
 function artwork(student, artworkMode) {
   if (artworkMode === 'ai') {
@@ -29,6 +44,29 @@ function displayArtwork(student, artworkMode, id) {
   link.href = src;
   return image;
 }
+
+function displayVisualAids(student) {
+  const gallery = document.getElementById('visual-aids');
+  gallery.replaceChildren();
+  for (const aid of student.visual_aids || []) {
+    const separator = document.createElement('span');
+    separator.className = 'artwork-plus';
+    separator.setAttribute('aria-hidden', 'true');
+    separator.textContent = '+';
+    const figure = document.createElement('figure');
+    figure.className = 'artwork';
+    const link = document.createElement('a');
+    link.href = new URL('portraits/' + encodeURIComponent(aid.file), base).href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const image = document.createElement('img');
+    image.alt = aid.alt;
+    image.src = link.href;
+    link.append(image);
+    figure.append(link);
+    gallery.append(separator, figure);
+  }
+}
 const radios = [];
 const bySlug = new Map(students.map(student => [student.slug, student]));
 
@@ -40,11 +78,15 @@ function select(student) {
 function updateMetadata(student, portrait) {
   const restricted = typeof student.justification === 'string';
   const gallery = !gm && isGalleryUrl();
-  document.title = gallery ? 'Masks MHA NPC Gallery' : (student.hero || student.playbook) + ' | MHA NPCs';
+  const name = student.hero || student.playbook;
+  document.title = gallery ? 'Masks MHA NPC Gallery' : name + ' | MHA NPCs';
+  const details = [
+    [student.real, student.playbook].filter(Boolean).join(' · '),
+    student.power && `Quirks: ${student.power}`,
+    gm && student.worst && student.best && `${student.worst} → ${student.best}`,
+  ].filter(Boolean).join('\n');
   const description = gallery ? 'Browse the Masks MHA NPC Gallery.' :
-    restricted ? student.justification :
-    `${[student.real, student.playbook].filter(Boolean).join(' · ')}\nQuirks: ${student.power}` +
-    (gm && student.worst && student.best ? `\n${student.worst} → ${student.best}` : '');
+    restricted ? student.justification : details || name;
   document.querySelector('meta[name="description"]').content = description;
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[property="og:description"]').content = description;
@@ -77,6 +119,7 @@ function show(student) {
     return;
   }
   const portrait = displayArtwork(student, mode === 'ai' ? 'ai' : 'original', 'portrait');
+  if (mode !== 'ai') displayVisualAids(student);
   if (gm) displayArtwork(student, 'ai', 'ai-portrait');
   const hero = document.getElementById('hero');
   hero.textContent = student.hero;
@@ -96,7 +139,8 @@ function show(student) {
   }
   document.getElementById('real-name').textContent = student.real || '';
   document.getElementById('real-name-row').hidden = !student.real;
-  document.getElementById('playbook').textContent = student.playbook;
+  document.getElementById('playbook').textContent = student.playbook || '';
+  document.getElementById('playbook-row').hidden = !student.playbook;
   const associated = document.getElementById('associated');
   const associatedLinks = document.getElementById('associated-links');
   associatedLinks.replaceChildren();
@@ -130,6 +174,7 @@ const tierLabels = {
 };
 let currentCategory;
 let currentRating;
+let currentSubsection;
 students.forEach((student, index) => {
   const category = student.category || 'students';
   if (category !== currentCategory) {
@@ -138,6 +183,7 @@ students.forEach((student, index) => {
     list.append(heading);
     currentCategory = category;
     currentRating = undefined;
+    currentSubsection = undefined;
   }
   if (category === 'students' && student.rating !== currentRating) {
     const heading = document.createElement('h3');
@@ -146,6 +192,13 @@ students.forEach((student, index) => {
     list.append(heading);
     currentRating = student.rating;
   }
+  if (student.subsection && student.subsection !== currentSubsection) {
+    const heading = document.createElement('h3');
+    heading.className = 'tier-heading';
+    heading.textContent = student.subsection;
+    list.append(heading);
+  }
+  currentSubsection = student.subsection;
   const label = document.createElement('label');
   const radio = document.createElement('input');
   radio.type = 'radio';
@@ -159,12 +212,9 @@ students.forEach((student, index) => {
   const playbook = document.createElement('i');
   playbook.textContent = student.playbook;
 
-  if (student.justification) {
-    label.className = 'restricted';
-    label.append(radio, ' - ', name);
-  } else {
-    label.append(radio, ' - ', name, ' - ', playbook);
-  }
+  label.append(radio, ' - ', name);
+  if (student.justification) label.className = 'restricted';
+  else if (student.playbook) label.append(' - ', playbook);
   list.append(label, document.createElement('br'));
 });
 

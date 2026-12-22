@@ -16,7 +16,7 @@ Quirks: Hyper Balloon">
   <meta property="og:image:alt" content="Ascend portrait">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="artwork.css?v=1751cc339bc4">
+  <link rel="stylesheet" href="artwork.css?v=05bc7afb2e56">
 </head>
 <body data-mode="original" data-section="X1/students/">
   <main class="browser">
@@ -26,17 +26,23 @@ Quirks: Hyper Balloon">
     <div class="character">
       <p id="justification" class="restricted" hidden></p>
       <div id="character-details">
-      <div class="artworks"><figure class="artwork original-portrait"><a id="portrait-link" href="portraits/Jacob_Ascend.PNG" target="_blank" rel="noopener"><img id="portrait" src="portraits/Jacob_Ascend.PNG" alt="Ascend portrait"></a></figure></div>
+      <div class="artworks"><div class="original-artworks"><figure class="artwork original-portrait"><a id="portrait-link" href="portraits/Jacob_Ascend.PNG" target="_blank" rel="noopener"><img id="portrait" src="portraits/Jacob_Ascend.PNG" alt="Ascend portrait"></a></figure><div id="visual-aids"></div></div></div>
       <h1 id="hero"></h1>
       <div id="quirks" class="quirks"><p><b>Hyper Balloon:</b> Ascend inflates himself to a titanic size. In this state, he becomes very durable and buoyant, can fly, and can smash people and objects flat.</p></div>
       <p id="real-name-row">Name: <span id="real-name"></span></p>
-      <p><i id="playbook"></i></p>
+      <p id="playbook-row"><i id="playbook"></i></p>
 
       <section id="associated" hidden><h2>Associated Characters</h2><div id="associated-links"></div></section>
       </div>
     </div>
   </main>
-  <script src="students.js?v=a11f90900386"></script>
-  <script src="app.js?v=b30761367c6e"></script>
+  <dialog id="artwork-lightbox" aria-label="Enlarged artwork">
+    <form method="dialog">
+      <button type="submit" aria-label="Close enlarged artwork" autofocus>×</button>
+    </form>
+    <img alt="">
+  </dialog>
+  <script src="students.js?v=098f5447344b"></script>
+  <script src="app.js?v=8c2914bda0d9"></script>
 </body>
 </html>

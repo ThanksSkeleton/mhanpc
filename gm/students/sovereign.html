@@ -12,11 +12,11 @@ Quirks: Command">
   <meta property="og:title" content="Sovereign | MHA NPCs">
   <meta property="og:description" content="Rebecca Nostros · Innocent (Villain)
 Quirks: Command">
-  <meta property="og:image" content="https://thanksskeleton.github.io/mhanpc/portraits/placeholder.svg">
+  <meta property="og:image" content="https://thanksskeleton.github.io/mhanpc/portraits/old_woman.jpg">
   <meta property="og:image:alt" content="Sovereign portrait">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="artwork.css?v=1751cc339bc4">
+  <link rel="stylesheet" href="artwork.css?v=05bc7afb2e56">
 </head>
 <body data-mode="gm" data-section="gm/students/">
   <main class="browser">
@@ -26,17 +26,23 @@ Quirks: Command">
     <div class="character">
       <p id="justification" class="restricted" hidden></p>
       <div id="character-details">
-      <div class="artworks dual"><figure class="artwork original-portrait"><a id="portrait-link" href="portraits/placeholder.svg" target="_blank" rel="noopener"><img id="portrait" src="portraits/placeholder.svg" alt="Sovereign portrait"></a><figcaption>Non-AI artwork</figcaption></figure><figure class="artwork reference-sheet"><a id="ai-portrait-link" href="portraits/placeholder.svg" target="_blank" rel="noopener"><img id="ai-portrait" src="portraits/placeholder.svg" alt="Sovereign AI reference sheet"></a><figcaption>AI reference sheet</figcaption></figure></div>
+      <div class="artworks dual"><div class="original-artworks"><figure class="artwork original-portrait"><a id="portrait-link" href="portraits/old_woman.jpg" target="_blank" rel="noopener"><img id="portrait" src="portraits/old_woman.jpg" alt="Sovereign portrait"></a><figcaption>Non-AI artwork</figcaption></figure><div id="visual-aids"></div></div><figure class="artwork reference-sheet"><a id="ai-portrait-link" href="portraits/placeholder.svg" target="_blank" rel="noopener"><img id="ai-portrait" src="portraits/placeholder.svg" alt="Sovereign AI reference sheet"></a><figcaption>AI reference sheet</figcaption></figure></div>
       <h1 id="hero"></h1>
       <div id="quirks" class="quirks"><p><b>Command:</b> Psychically control anything.</p></div>
       <p id="real-name-row">Name: <span id="real-name"></span></p>
-      <p><i id="playbook"></i></p>
+      <p id="playbook-row"><i id="playbook"></i></p>
       <p id="quotes"><span id="worst" style="color: red"></span> ===&gt; <span id="best" style="color: blue"></span></p>
       <section id="associated"><h2>Associated Characters</h2><div id="associated-links"><a href="gm/students/honeybee.html">Honeybee</a><br></div></section>
       </div>
     </div>
   </main>
-  <script src="gm/students.js?v=084c18a6dc7d"></script>
-  <script src="app.js?v=b30761367c6e"></script>
+  <dialog id="artwork-lightbox" aria-label="Enlarged artwork">
+    <form method="dialog">
+      <button type="submit" aria-label="Close enlarged artwork" autofocus>×</button>
+    </form>
+    <img alt="">
+  </dialog>
+  <script src="gm/students.js?v=21912c226a8d"></script>
+  <script src="app.js?v=8c2914bda0d9"></script>
 </body>
 </html>

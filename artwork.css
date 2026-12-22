@@ -7,25 +7,64 @@
 .character { min-width: 0; }
 .quirks { margin-block: 1em; }
 .quirks p { margin: .35em 0; }
-.artworks { display: flex; gap: 1rem; align-items: flex-start; }
+.artworks, .original-artworks { display: flex; gap: 1rem; align-items: flex-start; }
+.original-artworks { min-width: 0; max-width: 100%; }
+.original-artworks { gap: clamp(.35rem, 1vw, .85rem); align-items: center; }
+#visual-aids { display: contents; }
+.original-artworks:has(#visual-aids > .artwork) .artwork { flex: 1 1 0; }
+.artwork-plus {
+  flex: none;
+  font: 900 clamp(1.4rem, 3vw, 2.4rem)/1 system-ui, sans-serif;
+}
 .artwork { margin: 0; min-width: 0; max-width: 100%; }
-.artwork a { display: block; }
+.artwork a { display: block; cursor: zoom-in; }
 .artwork img {
   display: block;
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 600px;
+  max-height: 280px;
   object-fit: contain;
 }
+.reference-sheet img { max-height: 340px; }
 .artwork figcaption { margin-top: .4rem; font-weight: bold; }
-.dual .original-portrait { flex: 1 1 30%; }
+.dual .original-artworks { flex: 1 1 30%; }
+.dual .original-artworks:has(#visual-aids > .artwork) { flex-basis: 55%; }
 .dual .reference-sheet { flex: 2 1 70%; }
 @media (max-width: 850px) {
   .browser { grid-template-columns: minmax(0, 1fr); }
   .artworks.dual { flex-direction: column; }
-  .dual .artwork { flex: none; }
+  .artworks.dual > * { flex: none; }
 }
+
+#artwork-lightbox {
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#artwork-lightbox::backdrop { background: rgb(0 0 0 / 80%); }
+#artwork-lightbox img {
+  display: block;
+  min-width: min(24rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  object-fit: contain;
+}
+#artwork-lightbox button {
+  position: absolute;
+  inset: .5rem .5rem auto auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #222;
+  color: white;
+  font: 1.6rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+body:has(#artwork-lightbox[open]) { overflow: hidden; }
 
 .tier-heading { font-size: 1rem; margin: .85rem 0 .35rem; }
 .restricted { color: red; }

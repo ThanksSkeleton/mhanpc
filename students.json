@@ -387,8 +387,13 @@
     "ai_portrait": "Ascend.png",
     "quirks": [
       {
+        "name": "Buoyant",
+        "description": "Ascend can float, and fly slowly.",
+        "gadget": false
+      },
+      {
         "name": "Hyper Balloon",
-        "description": "Ascend inflates himself to a titanic size. In this state, he becomes very durable and buoyant, can fly, and can smash people and objects flat.",
+        "description": "Ascend inflates himself to an enormous size. He becomes very durable and can smash anything in his way.",
         "gadget": false
       }
     ],

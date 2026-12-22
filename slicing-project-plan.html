@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character Sheet Slicing Plan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f3ea;
+      --surface: #fffdf7;
+      --ink: #1a2c27;
+      --muted: #4d5e56;
+      --line: #cbd3c6;
+      --accent: #235747;
+      --tint: #e6eee3;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main { max-width: 72rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    header {
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+      background: var(--accent);
+      color: #fffdf7;
+      border-radius: 1.25rem;
+    }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.08; }
+    h1 { max-width: 18ch; margin: .4rem 0 1rem; font-size: clamp(2.3rem, 6.4vw, 4.6rem); }
+    h2 { margin: 0 0 .85rem; font-size: clamp(1.65rem, 4vw, 2.45rem); }
+    h3 { margin: 0; font-size: 1.05rem; }
+    p { margin: 0 0 .85rem; }
+    p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+    ul, ol { padding-left: 1.35rem; }
+    li + li { margin-top: .45rem; }
+    code { overflow-wrap: anywhere; }
+    .status { font-size: .85rem; letter-spacing: .06em; font-weight: 650; text-transform: uppercase; }
+    .lede { max-width: 64ch; font-size: 1.08rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 1.15rem 0 1.65rem; }
+    nav a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible, pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .panel {
+      min-width: 0;
+      margin-bottom: 1.1rem;
+      padding: clamp(1rem, 3.5vw, 2rem);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+    }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    figure { margin: 1.15rem 0 0; }
+    figcaption { margin: .65rem 0 0; color: var(--muted); font-size: .9rem; }
+    .wireframe {
+      padding: clamp(.7rem, 3vw, 1.3rem);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: var(--paper);
+    }
+    .wireframe-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+    .wireframe .source-label { color: var(--accent); }
+    .wireframe .group-label { margin: .75rem 0 .35rem; font-weight: 650; }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+    .tile {
+      display: grid;
+      place-items: center;
+      min-height: 2.65rem;
+      padding: .3rem;
+      border: 1px dashed #829c8d;
+      border-radius: .35rem;
+      background: var(--tint);
+      text-align: center;
+      font-size: .9rem;
+    }
+    .turnaround .tile { min-height: 4.2rem; }
+    .closeups { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: .45rem; }
+    .swatches { display: flex; flex-wrap: wrap; gap: .45rem .9rem; margin: 0; padding: 0; list-style: none; }
+    .swatches li { display: flex; align-items: center; gap: .35rem; margin: 0; }
+    .chip { width: .9rem; height: .9rem; border: 1px solid #65746a; border-radius: .2rem; }
+    .chip.green { background: #235747; }
+    .chip.gold { background: #e4ac61; }
+    .muted { color: var(--muted); }
+    summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+    pre {
+      overflow: auto;
+      padding: 1rem;
+      border-radius: .55rem;
+      background: #1a2c27;
+      color: #f5f3ea;
+      font: .84rem/1.6 ui-monospace, monospace;
+    }
+    pre code { overflow-wrap: normal; }
+    .approval { background: var(--tint); }
+
+    @media (max-width: 47rem) {
+      .pair { grid-template-columns: 1fr; gap: 0; }
+    }
+    @media (max-width: 29rem) {
+      .closeups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="status">Approved · Three-character pilot</p>
+      <h1>Character sheet slicing plan</h1>
+      <p class="lede">Take a full character sheet into ImageGen, bring the new version back, and slice it again. Each revision produces seven native-size crops, a palette sampled from the artwork, an HTML viewer, and a reconstructed PNG. The full source sheet stays available for the next iteration.</p>
+    </header>
+
+    <nav aria-label="Plan sections">
+      <a href="#revision-loop">Revision loop</a>
+      <a href="#extraction">Extraction</a>
+      <a href="#palette">Palette</a>
+      <a href="#viewer">HTML viewer</a>
+      <a href="#reconstructor">Image reconstructor</a>
+      <a href="#manifest">JSON format</a>
+      <a href="#rollout">Rollout</a>
+    </nav>
+
+    <section class="panel" id="revision-loop">
+      <h2>Bring each ImageGen revision back into the page</h2>
+      <ol>
+        <li><strong>Start with the full sheet.</strong> Download it from the character viewer and take it into ImageGen for the next revision. Keep every accepted full sheet byte for byte so you can return to an earlier version.</li>
+        <li><strong>Import the new sheet.</strong> On a local authoring page, select the existing character and drop in the new PNG. Use the imported canvas dimensions and review all seven boundaries again. A new revision can shift or resize panels even when the canvas dimensions stay the same.</li>
+        <li><strong>Review and export.</strong> Confirm the crops, hand the full sheet and crop bounds to Luna, and import its labeled sample coordinates into the editor. Review the resulting palette, then export the source, manifest, crops, and reconstructed PNG as one revision.</li>
+      </ol>
+      <p class="muted">The current roster has 16 AI sheets in <code>ai_portraits/</code>, all 1536 × 1024. Those are the initial set. The workflow uses the dimensions of each imported sheet.</p>
+    </section>
+
+    <div class="pair">
+      <section class="panel" id="extraction">
+        <h2>Check the crop bounds on every revision</h2>
+        <ol>
+          <li><strong>Mark seven rectangles.</strong> Draw or adjust the bounds of the front, side, and back turnarounds, the head, and the three details on the new source. Record coordinates in native source pixels. Use the prior revision as a visual reference and confirm the new crop around each subject.</li>
+          <li><strong>Review the edges.</strong> Keep the complete artwork and leave out borders, gutters, and printed labels. Assign turnaround names by pose and keep details in reading order. Flag any label that overlaps the artwork for review.</li>
+          <li><strong>Export lossless PNGs at native size.</strong> Each crop keeps the dimensions and pixels of its approved rectangle. Bind the crop set to the exact source revision so an incoming sheet always gets a fresh review.</li>
+        </ol>
+      </section>
+
+      <section class="panel" id="viewer">
+        <h2>HTML sheet viewer</h2>
+        <p>Show the three turnarounds together on wide screens, then the head, details, and named swatches with selectable hex and OKLCH values. Open individual crops at native size in the artwork dialog. On narrow screens the groups stack and oversized images scroll within their viewing area.</p>
+        <figure>
+          <div class="wireframe">
+            <div class="wireframe-title"><strong>AI character artwork</strong><span class="source-label">Open full sheet · Download reconstructed PNG</span></div>
+            <p class="group-label">Turnaround</p>
+            <div class="tiles turnaround">
+              <span class="tile">Front</span><span class="tile">Side</span><span class="tile">Back</span>
+            </div>
+            <div class="tiles closeups">
+              <span class="tile">Head</span><span class="tile">Detail 1</span><span class="tile">Detail 2</span><span class="tile">Detail 3</span>
+            </div>
+            <p class="group-label">Palette</p>
+            <ul class="swatches" aria-label="Example swatches">
+              <li><span class="chip green" aria-hidden="true"></span>Suit <code>#235747</code></li>
+              <li><span class="chip gold" aria-hidden="true"></span>Emblem Detail <code>#E4AC61</code></li>
+            </ul>
+          </div>
+          <figcaption>Layout sketch with example swatches. Crop dimensions come from each sheet.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <div class="pair">
+      <section class="panel" id="palette">
+        <h2>Build the palette from the artwork</h2>
+        <p>Luna inspects the full sheet with multimodal vision and chooses 3 × 3 patches inside the approved crops. It returns source-pixel centers and material or feature labels such as Suit and Emblem Detail. Choose flat interior areas clear of outlines, glare, background, and printed swatches.</p>
+        <p>The editor reads all nine pixels from every patch and calculates the per-channel sRGB mean for patches sharing a label. Each label produces one swatch, so similar colors on separate materials retain separate swatches. OKLCH values describe the resulting color, including its hue angle for chromatic colors.</p>
+        <p>The manifest saves each label, hex and OKLCH values, and the 3 × 3 source rectangles. The HTML viewer displays the labeled swatches.</p>
+      </section>
+
+      <section class="panel" id="reconstructor">
+        <h2>Image reconstructor</h2>
+        <p>Export a standalone PNG from the seven approved crops. Use the source canvas dimensions and place the crops at their original positions and pixel sizes. Fill the surrounding canvas with <code>#FEFEFE</code>. The manifest records the output dimensions and background color.</p>
+        <p>The reconstructed PNG provides a clean reference for ImageGen. The original full sheet stays separately available as the source of truth. The authoring page provides a preview before export, and the character viewer offers both files.</p>
+        <h3>Later enhancement</h3>
+        <p>Allow individual views to be excluded from the reconstructed PNG. Each omitted view keeps its slot and can show a placeholder guide or empty space. The first version always includes all seven views.</p>
+      </section>
+    </div>
+
+    <section class="panel" id="manifest">
+      <h2>One JSON manifest per revision</h2>
+      <p>The roster’s existing <code>ai_portrait</code> link identifies the current full sheet. A folder such as <code>ai_slices/&lt;slug&gt;/&lt;revision&gt;/</code> holds the manifest, seven PNG crops, and reconstructed PNG together. The manifest ties those outputs to the source dimensions and fingerprint. Each <code>rect</code> is <code>[x, y, width, height]</code> in integer source pixels from the top-left. Palette samples also name their originating crop.</p>
+      <details>
+        <summary>View an illustrative manifest</summary>
+        <p class="muted">The filename, fingerprint, coordinates, and colors below are illustrative.</p>
+        <pre tabindex="0" aria-label="Illustrative JSON manifest"><code>{
+  "version": 3,
+  "source": {
+    "file": "Example.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "crops": {
+    "front":    {"file": "front.png",    "rect": [28, 84, 222, 696]},
+    "side":     {"file": "side.png",     "rect": [263, 83, 213, 699]},
+    "back":     {"file": "back.png",     "rect": [494, 90, 237, 688]},
+    "head":     {"file": "head.png",     "rect": [763, 84, 326, 428]},
+    "detail_1": {"file": "detail-1.png", "rect": [1110, 80, 392, 210]},
+    "detail_2": {"file": "detail-2.png", "rect": [1114, 311, 384, 210]},
+    "detail_3": {"file": "detail-3.png", "rect": [1117, 543, 377, 229]}
+  },
+  "palette": [
+    {
+      "label": "Suit",
+      "hex": "#235747",
+      "oklch": {"lightness": 0.41630, "chroma": 0.06220, "hue_degrees": 170.28},
+      "samples": [{"crop": "front", "rect": [116, 258, 3, 3]}]
+    },
+    {
+      "label": "Emblem Detail",
+      "hex": "#E4AC61",
+      "oklch": {"lightness": 0.78130, "chroma": 0.11346, "hue_degrees": 72.88},
+      "samples": [{"crop": "detail_1", "rect": [1194, 146, 3, 3]}]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}</code></pre>
+      </details>
+    </section>
+
+    <section class="panel" id="rollout">
+      <h2>Pilot, review, and roll out</h2>
+      <ol>
+        <li><strong>Pilot three characters and repeat the loop.</strong> Process three existing sheets and re-import an ImageGen revision for at least one of them. Use a revision with shifted or resized panels and also test an input with different canvas dimensions. Review the adjusted crops, artwork-derived palette, HTML viewer, and reconstructed PNG together.</li>
+        <li><strong>Publish the pilot in the gallery.</strong> Have <code>generate_pages.py</code> verify the source fingerprint and publish the accepted revision for direct loads and in-page switching in <code>app.js</code>. Show the viewer and both downloads on <code>/ai/</code> and in the AI artwork area of <code>/gm/</code>. Keep the existing original-art routes and Discord preview images.</li>
+        <li><strong>Backfill the other 13 sheets.</strong> Publish each reviewed revision as a unit with content-versioned asset URLs. An import stays a draft until accepted, so the public viewer can continue serving the last accepted revision while editing. If a published crop set is missing, stale, or incomplete, show its full source sheet. Characters without an AI sheet use the existing placeholder behavior.</li>
+      </ol>
+      <h3>Release checks</h3>
+      <ul>
+        <li>Each revision has seven in-bounds crops whose decoded pixels match the source rectangles. Re-importing a sheet with moved bounds produces a new reviewed set. The saved source matches its recorded fingerprint.</li>
+        <li>Every palette sample is a 3 × 3 artwork patch. Each named swatch equals the channel means of its patches. The HTML viewer displays the palette from the JSON.</li>
+        <li>The reconstructed PNG contains the seven native-size crops on a source-sized canvas. Both the full source and the reconstruction download successfully.</li>
+        <li>Direct links, sidebar switching, and browser Back load the right revision. Check keyboard use, narrow-screen scrolling, full-sheet fallback, original-art pages, and Discord previews.</li>
+      </ul>
+    </section>
+
+    <section class="panel approval" aria-labelledby="approval-title">
+      <h2 id="approval-title">Review the pilot</h2>
+      <p>Try the HTML viewer and PNG export for <a href="ai/students/diving-belle.html">Diving Belle</a>, <a href="ai/students/honeybee.html">Honeybee</a>, and <a href="ai/students/phosphorea.html">Phosphorea</a>. Use the <a href="sheet-editor.html">sheet editor</a> to bring in a new revision. Review the pilot before backfilling the rest of the roster.</p>
+    </section>
+  </main>
+</body>
+</html>

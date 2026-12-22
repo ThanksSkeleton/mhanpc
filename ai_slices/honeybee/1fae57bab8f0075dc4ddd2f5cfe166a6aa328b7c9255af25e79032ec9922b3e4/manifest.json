@@ -1,0 +1,261 @@
+{
+  "version": 3,
+  "character": "honeybee",
+  "source": {
+    "file": "Honeybee.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "9c21ef4b0b677a20d632af6b2dc709039b37c40a5e629980ec92977c015a426c"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        98,
+        129,
+        255,
+        724
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        502,
+        129,
+        187,
+        724
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        854,
+        129,
+        247,
+        724
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1185,
+        128,
+        317,
+        281
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1185,
+        428,
+        317,
+        169
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1185,
+        614,
+        317,
+        119
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1185,
+        748,
+        317,
+        124
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Jacket",
+      "hex": "#FEBE5B",
+      "oklch": {
+        "lightness": 0.84195,
+        "chroma": 0.13629,
+        "hue_degrees": 75.82
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            980,
+            305,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Skin",
+      "hex": "#FED8BC",
+      "oklch": {
+        "lightness": 0.90722,
+        "chroma": 0.05655,
+        "hue_degrees": 58.34
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            199,
+            663,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "front",
+          "rect": [
+            230,
+            214,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blouse",
+      "hex": "#FEE9D3",
+      "oklch": {
+        "lightness": 0.94516,
+        "chroma": 0.03707,
+        "hue_degrees": 68.66
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            218,
+            321,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Skirt",
+      "hex": "#614C48",
+      "oklch": {
+        "lightness": 0.43716,
+        "chroma": 0.02937,
+        "hue_degrees": 30.74
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            259,
+            505,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Hair",
+      "hex": "#7D5547",
+      "oklch": {
+        "lightness": 0.4892,
+        "chroma": 0.0581,
+        "hue_degrees": 40.09
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            946,
+            211,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "back",
+          "rect": [
+            953,
+            195,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Lime Shell",
+      "hex": "#CEF637",
+      "oklch": {
+        "lightness": 0.91337,
+        "chroma": 0.20517,
+        "hue_degrees": 121.38
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1280,
+            797,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dark Green Shell",
+      "hex": "#385633",
+      "oklch": {
+        "lightness": 0.41946,
+        "chroma": 0.06673,
+        "hue_degrees": 140.94
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1363,
+            810,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Grip",
+      "hex": "#454445",
+      "oklch": {
+        "lightness": 0.38797,
+        "chroma": 0.00213,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1373,
+            857,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

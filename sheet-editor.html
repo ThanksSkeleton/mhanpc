@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character Sheet Editor</title>
+  <link rel="stylesheet" href="sheet.css">
+</head>
+<body class="sheet-editor">
+  <main>
+    <header>
+      <h1>Character Sheet Editor</h1>
+      <p>Import a new ImageGen PNG, review its crops and palette, and download a revision archive. Your draft stays in this browser session until you export it.</p>
+    </header>
+    <div class="editor-import">
+      <label>Character <select id="sheet-character"><option value="">Choose a character</option></select></label>
+      <label id="sheet-drop">New reference sheet <input id="sheet-file" type="file" accept="image/png,.png"></label>
+      <a id="current-sheet" target="_blank" rel="noopener" hidden>Open current full sheet</a>
+      <p id="editor-status" role="status"></p>
+    </div>
+    <section id="sheet-workspace" hidden aria-labelledby="workspace-title">
+      <h2 id="workspace-title">Review the new sheet</h2>
+      <p>Choose a crop and drag on the sheet, or enter its source-pixel coordinates.</p>
+      <div class="editor-controls">
+        <label>View <select id="mark-view"></select></label>
+        <fieldset id="mark-rectangle">
+          <legend>Source pixels</legend>
+          <label>X <input type="number" min="0" step="1" id="mark-x"></label>
+          <label>Y <input type="number" min="0" step="1" id="mark-y"></label>
+          <label>Width <input type="number" min="1" step="1" id="mark-width"></label>
+          <label>Height <input type="number" min="1" step="1" id="mark-height"></label>
+        </fieldset>
+        <button id="save-mark" type="button">Set crop</button>
+      </div>
+      <div class="sheet-scroll" tabindex="0" aria-label="Source sheet at native size">
+        <canvas id="sheet-source" aria-label="Source sheet with crop and palette overlays"></canvas>
+      </div>
+      <details id="marked-regions">
+        <summary>Review saved crop and sample coordinates</summary>
+        <div id="marks"></div>
+      </details>
+      <section class="editor-palette-input" aria-labelledby="luna-title">
+        <h3 id="luna-title">Select palette samples with Luna</h3>
+        <p>Give Luna the full PNG and the crop instructions below. Paste its JSON here to mark each 3 × 3 patch and calculate the swatches.</p>
+        <details>
+          <summary>Luna sampling instructions</summary>
+          <textarea id="luna-prompt" aria-label="Luna sampling instructions" rows="8" readonly></textarea>
+          <button id="copy-luna-prompt" type="button" disabled>Copy Luna instructions</button>
+        </details>
+        <label for="palette-selections">Luna sample JSON</label>
+        <textarea id="palette-selections" rows="6" spellcheck="false" placeholder='[{"label":"Suit","crop":"front","x":120,"y":240}]'></textarea>
+        <button id="apply-samples" type="button">Mark palette samples</button>
+      </section>
+      <div class="editor-actions">
+        <button id="preview-sheet" type="button">Preview revision</button>
+        <button id="download-revision" type="button" disabled>Download revision ZIP</button>
+        <a id="download-reconstructed" hidden>Download reconstructed PNG</a>
+      </div>
+      <section id="revision-preview" hidden aria-labelledby="preview-title">
+        <h2 id="preview-title">Revision preview</h2>
+        <ul id="preview-palette" class="sheet-palette" aria-label="Sampled artwork palette"></ul>
+        <div id="preview-crops" class="sheet-views"></div>
+        <h3>Reconstructed sheet</h3>
+        <div id="preview-image" class="sheet-scroll" tabindex="0" aria-label="Reconstructed PNG at native size"></div>
+      </section>
+      <p>To publish an accepted ZIP, run <code>python3 -B ai_sheets.py path/to/revision.zip</code>, then <code>python3 -B generate_pages.py</code> in the repository.</p>
+    </section>
+  </main>
+  <script src="students.js"></script>
+  <script type="module" src="sheet-editor.js"></script>
+</body>
+</html>

@@ -12,6 +12,7 @@ document.querySelector('.artworks').addEventListener('click', event => {
   const link = event.target.closest('.artwork a[href]');
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
+  lightbox.classList.toggle('native-sheet-image', link.hasAttribute('data-native-size'));
   enlargedArtwork.alt = link.querySelector('img').alt;
   enlargedArtwork.src = link.href;
   lightbox.showModal();
@@ -115,12 +116,14 @@ function show(student) {
   justification.textContent = restricted ? student.justification : '';
   radios[students.indexOf(student)].checked = true;
   if (restricted) {
+    window.showAiSheet?.(student);
     updateMetadata(student);
     return;
   }
   const portrait = displayArtwork(student, mode === 'ai' ? 'ai' : 'original', 'portrait');
   if (mode !== 'ai') displayVisualAids(student);
   if (gm) displayArtwork(student, 'ai', 'ai-portrait');
+  window.showAiSheet?.(student);
   const hero = document.getElementById('hero');
   hero.textContent = student.hero;
   if (student.alternate) {

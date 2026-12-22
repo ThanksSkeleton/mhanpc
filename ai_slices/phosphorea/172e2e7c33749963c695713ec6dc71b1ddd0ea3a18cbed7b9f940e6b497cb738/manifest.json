@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "character": "phosphorea",
+  "source": {
+    "file": "Phosphorea.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "6f763e6ce684a2a33dce988c474a5b436e0387a71d071f2be2951b08f4cb1099"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        86,
+        132,
+        263,
+        698
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        479,
+        135,
+        215,
+        694
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        863,
+        132,
+        246,
+        698
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1186,
+        129,
+        315,
+        258
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1186,
+        402,
+        315,
+        132
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1186,
+        552,
+        315,
+        132
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1186,
+        701,
+        315,
+        170
+      ]
+    }
+  },
+  "palette": [
+    {
+      "hex": "#614447",
+      "oklch": {
+        "lightness": 0.41965,
+        "chroma": 0.04036,
+        "hue_degrees": 12.08
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1425,
+            272,
+            5,
+            5
+          ]
+        },
+        {
+          "crop": "head",
+          "rect": [
+            1316,
+            280,
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "hex": "#886048",
+      "oklch": {
+        "lightness": 0.52502,
+        "chroma": 0.0634,
+        "hue_degrees": 51.86
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            152,
+            565,
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "hex": "#523B2A",
+      "oklch": {
+        "lightness": 0.37344,
+        "chroma": 0.04252,
+        "hue_degrees": 57.47
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            256,
+            780,
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "hex": "#FEE2C7",
+      "oklch": {
+        "lightness": 0.92883,
+        "chroma": 0.04722,
+        "hue_degrees": 66.16
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            216,
+            213,
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "hex": "#EBE4B1",
+      "oklch": {
+        "lightness": 0.91194,
+        "chroma": 0.06666,
+        "hue_degrees": 101.07
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            126,
+            162,
+            5,
+            5
+          ]
+        },
+        {
+          "crop": "back",
+          "rect": [
+            997,
+            714,
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "hex": "#726F3A",
+      "oklch": {
+        "lightness": 0.53186,
+        "chroma": 0.07382,
+        "hue_degrees": 105.77
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            262,
+            302,
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "hex": "#E0D3C6",
+      "oklch": {
+        "lightness": 0.87381,
+        "chroma": 0.02281,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            224,
+            294,
+            5,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1088
+  }
+}

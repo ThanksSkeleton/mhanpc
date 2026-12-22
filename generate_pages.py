@@ -6,6 +6,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+from ai_sheets import accepted_revision
+
 ROOT = Path(__file__).parent
 BASE_URL = "https://thanksskeleton.github.io/mhanpc/"
 RECORDS = json.loads((ROOT / "students.json").read_text(encoding="utf-8"))
@@ -47,6 +49,7 @@ def preview_artwork(student, mode):
 
 def page(student, url, relative_base, mode="original", section="X1/students/", gallery=False):
     gm = mode == "gm"
+    has_ai = mode in ("ai", "gm")
     data_script = "gm/students.js" if gm else "students.js"
     restricted = "justification" in student
     name = student.get("hero") or student["playbook"]
@@ -96,13 +99,23 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
                 f'<img id="{image_id}"{src_attr} alt="{attr(alt)}"></a>'
                 f'{label}</figure>')
 
+    if has_ai:
+        ai_figure = figure("ai-portrait" if gm else "portrait", "ai", "AI reference sheet" if gm else "")
+        sheet_slot = (f'<div class="sheet-slot"><div id="ai-sheet-fallback">{ai_figure}</div>'
+                      '<section id="ai-sheet-view" aria-label="AI sheet views" hidden></section>'
+                      '<a id="ai-sheet-edit" hidden>Edit AI sheet</a></div>')
+        sheet_style = f'  <link rel="stylesheet" href="{versioned_asset("sheet.css")}">\n'
+        sheet_scripts = ''.join(f'  <script src="{versioned_asset(script)}"></script>\n'
+                                for script in ('ai-sheets.js', 'sheet-viewer.js'))
+    else:
+        sheet_style = sheet_scripts = ''
     if mode == "ai":
-        figures = figure("portrait", "ai")
+        figures = sheet_slot
     else:
         portrait = figure("portrait", "original", "Non-AI artwork" if gm else "")
         figures = f'<div class="original-artworks">{portrait}<div id="visual-aids"></div></div>'
         if gm:
-            figures += figure("ai-portrait", "ai", "AI reference sheet")
+            figures += sheet_slot
 
     return f'''<!doctype html>
 <html lang="en">
@@ -120,7 +133,7 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
   <meta name="twitter:card" content="{'summary' if restricted else 'summary_large_image'}">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="{versioned_asset('artwork.css')}">
-</head>
+{sheet_style}</head>
 <body data-mode="{mode}" data-section="{section}">
   <main class="browser">
     <div class="sidebar">
@@ -146,7 +159,7 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
     <img alt="">
   </dialog>
   <script src="{versioned_asset(data_script)}"></script>
-  <script src="{versioned_asset('app.js')}"></script>
+{sheet_scripts}  <script src="{versioned_asset('app.js')}"></script>
 </body>
 </html>
 '''
@@ -176,6 +189,11 @@ def generate():
     (ROOT / "gm").mkdir(exist_ok=True)
     (ROOT / "gm/students.js").write_text(
         "window.students = " + json.dumps(records, ensure_ascii=False) + ";\n", encoding="utf-8"
+    )
+    sheets = {student['slug']: sheet for student in records
+              if "justification" not in student and (sheet := accepted_revision(ROOT, student))}
+    (ROOT / "ai-sheets.js").write_text(
+        "window.aiSheets = " + json.dumps(sheets, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
 
     # Preserve the existing root and X1 player URLs, and add a separate AI route.

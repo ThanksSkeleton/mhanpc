@@ -1,0 +1,301 @@
+{
+  "version": 3,
+  "character": "badger",
+  "source": {
+    "file": "Badger.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "95e52760d111bb580dca143a85b7eef7c4eed34f9cbaafa53ae82426a96d4c58"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        75,
+        136,
+        296,
+        719
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        520,
+        134,
+        170,
+        721
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        835,
+        136,
+        298,
+        719
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1187,
+        128,
+        314,
+        234
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1199,
+        378,
+        290,
+        146
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1187,
+        540,
+        314,
+        143
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1204,
+        701,
+        277,
+        160
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Olive Suit",
+      "hex": "#607632",
+      "oklch": {
+        "lightness": 0.53241,
+        "chroma": 0.0977,
+        "hue_degrees": 124.58
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            214,
+            290,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "front",
+          "rect": [
+            177,
+            539,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "back",
+          "rect": [
+            955,
+            303,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Glove Rubber",
+      "hex": "#3E3D3C",
+      "oklch": {
+        "lightness": 0.36065,
+        "chroma": 0.00219,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            111,
+            506,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Boot Rubber",
+      "hex": "#302F2E",
+      "oklch": {
+        "lightness": 0.30585,
+        "chroma": 0.00228,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            144,
+            815,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Graphite Helmet Shell",
+      "hex": "#333231",
+      "oklch": {
+        "lightness": 0.31779,
+        "chroma": 0.00226,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1382,
+            191,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Ivory Helmet Stripe",
+      "hex": "#E1DDDA",
+      "oklch": {
+        "lightness": 0.89984,
+        "chroma": 0.00599,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1408,
+            210,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "White Visor Light",
+      "hex": "#FEFEFE",
+      "oklch": {
+        "lightness": 0.99703,
+        "chroma": 0.0,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1358,
+            233,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Smoked Visor",
+      "hex": "#65636E",
+      "oklch": {
+        "lightness": 0.50535,
+        "chroma": 0.01739,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1354,
+            259,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Brushed Silver Hardware",
+      "hex": "#7A7877",
+      "oklch": {
+        "lightness": 0.57412,
+        "chroma": 0.00289,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1414,
+            448,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Gray Vent Blades",
+      "hex": "#696768",
+      "oklch": {
+        "lightness": 0.51592,
+        "chroma": 0.00293,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1318,
+            773,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Lavender Energy",
+      "hex": "#DAD2EA",
+      "oklch": {
+        "lightness": 0.87746,
+        "chroma": 0.03374,
+        "hue_degrees": 300.87
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1457,
+            586,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

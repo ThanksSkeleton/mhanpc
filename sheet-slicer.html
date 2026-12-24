@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character Sheet Slicer</title>
+  <link rel="stylesheet" href="sheet.css">
+  <link rel="stylesheet" href="sheet-slicer.css">
+</head>
+<body class="sheet-editor">
+  <main>
+    <h1>Character Sheet Slicer Queue</h1>
+    <div class="editor-import">
+      <button id="slicer-previous" type="button">Previous sheet</button>
+      <label>Sheet <select id="slicer-roster"></select></label>
+      <button id="slicer-next" type="button">Next sheet</button>
+    </div>
+    <div class="editor-actions">
+      <button id="slicer-export" type="button">Download batch ZIP</button>
+      <button id="slicer-json" type="button">Download all coordinates JSON</button>
+    </div>
+    <p id="slicer-status" role="status"></p>
+    <section id="slicer-workspace" aria-label="Crop workspace" hidden>
+      <p>Drag a box to move it. Drag a corner or edge to resize it. Use the source-pixel fields for exact adjustments.</p>
+      <div class="editor-controls">
+        <label>Crop <select id="slicer-view"></select></label>
+        <label>Zoom
+          <select id="slicer-zoom">
+            <option value="fit">Fit width</option>
+            <option value="1">100%</option>
+            <option value="2">200%</option>
+          </select>
+        </label>
+        <fieldset id="slicer-fields">
+          <legend>Source pixels</legend>
+          <label>X <input type="number" min="0" step="1"></label>
+          <label>Y <input type="number" min="0" step="1"></label>
+          <label>Width <input type="number" min="1" step="1"></label>
+          <label>Height <input type="number" min="1" step="1"></label>
+        </fieldset>
+      </div>
+      <div id="slicer-scroll" tabindex="0" aria-label="Sheet and crop boxes">
+        <div id="slicer-stage"></div>
+      </div>
+      <details>
+        <summary>View current sheet coordinates</summary>
+        <pre id="slicer-coordinates"></pre>
+      </details>
+    </section>
+  </main>
+  <script src="students.js"></script>
+  <script type="module" src="sheet-slicer.js"></script>
+</body>
+</html>

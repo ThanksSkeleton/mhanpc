@@ -1,0 +1,270 @@
+{
+  "version": 3,
+  "character": "spectacle",
+  "source": {
+    "file": "Spectacle.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "b96a9de571cd7a56f0b6a3dcac293662acf384c1c751fcb443bf907147bc7f1a"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        30,
+        129,
+        368,
+        733
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        416,
+        129,
+        365,
+        733
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        799,
+        129,
+        364,
+        733
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1183,
+        129,
+        321,
+        311
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1183,
+        457,
+        321,
+        121
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1183,
+        595,
+        321,
+        124
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1183,
+        736,
+        321,
+        126
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "White Jacket",
+      "hex": "#F8F3F3",
+      "oklch": {
+        "lightness": 0.96801,
+        "chroma": 0.00537,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            980,
+            320,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "front",
+          "rect": [
+            165,
+            282,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Jacket Shadow",
+      "hex": "#9E9399",
+      "oklch": {
+        "lightness": 0.67462,
+        "chroma": 0.01552,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            1003,
+            399,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Black Shirt",
+      "hex": "#37373B",
+      "oklch": {
+        "lightness": 0.33831,
+        "chroma": 0.00693,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1291,
+            681,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Charcoal Trousers",
+      "hex": "#404043",
+      "oklch": {
+        "lightness": 0.37259,
+        "chroma": 0.00506,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            182,
+            548,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "back",
+          "rect": [
+            936,
+            548,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Gold Hardware",
+      "hex": "#F5BD04",
+      "oklch": {
+        "lightness": 0.82604,
+        "chroma": 0.16844,
+        "hue_degrees": 86.88
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1297,
+            493,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "detail_2",
+          "rect": [
+            1341,
+            669,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Skin",
+      "hex": "#FEDBB3",
+      "oklch": {
+        "lightness": 0.91097,
+        "chroma": 0.06516,
+        "hue_degrees": 70.6
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1339,
+            277,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blue Hair",
+      "hex": "#9CC0E7",
+      "oklch": {
+        "lightness": 0.79514,
+        "chroma": 0.06789,
+        "hue_degrees": 250.72
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1326,
+            152,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blue Eyes",
+      "hex": "#6BA4D6",
+      "oklch": {
+        "lightness": 0.69917,
+        "chroma": 0.09508,
+        "hue_degrees": 246.16
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1352,
+            240,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "version": 3,
+  "character": "gemma-taku",
+  "source": {
+    "file": "GemmaTaku.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "5052958b9dacf69561fb3b76ee53bfe2bdf973b26a50d2783b097c046b86dd5e"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        29,
+        118,
+        349,
+        709
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        445,
+        118,
+        289,
+        706
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        790,
+        118,
+        290,
+        704
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1141,
+        116,
+        375,
+        296
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1168,
+        425,
+        349,
+        119
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1136,
+        561,
+        384,
+        137
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1137,
+        710,
+        381,
+        140
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Golden Skin",
+      "hex": "#F5B445",
+      "oklch": {
+        "lightness": 0.81161,
+        "chroma": 0.14419,
+        "hue_degrees": 77.16
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            222,
+            278,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "detail_1",
+          "rect": [
+            1485,
+            451,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Olive Scales",
+      "hex": "#99832C",
+      "oklch": {
+        "lightness": 0.61388,
+        "chroma": 0.10762,
+        "hue_degrees": 94.64
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            298,
+            266,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "back",
+          "rect": [
+            943,
+            465,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cream Waist Sash",
+      "hex": "#FCE2B7",
+      "oklch": {
+        "lightness": 0.92355,
+        "chroma": 0.06274,
+        "hue_degrees": 80.23
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            228,
+            456,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Gold Trouser Pattern",
+      "hex": "#DEA83B",
+      "oklch": {
+        "lightness": 0.76328,
+        "chroma": 0.13658,
+        "hue_degrees": 81.17
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1177,
+            614,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dark Green Trousers",
+      "hex": "#3E4E2C",
+      "oklch": {
+        "lightness": 0.40061,
+        "chroma": 0.05738,
+        "hue_degrees": 129.23
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1219,
+            586,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cream Wrist Wraps",
+      "hex": "#FCE3B9",
+      "oklch": {
+        "lightness": 0.92591,
+        "chroma": 0.0611,
+        "hue_degrees": 80.62
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1229,
+            474,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "detail_1",
+          "rect": [
+            1279,
+            464,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Ivory Shell Necklace",
+      "hex": "#FCE0B2",
+      "oklch": {
+        "lightness": 0.91862,
+        "chroma": 0.0671,
+        "hue_degrees": 80.01
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1270,
+            803,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Light Green Hair",
+      "hex": "#C4D563",
+      "oklch": {
+        "lightness": 0.83692,
+        "chroma": 0.14051,
+        "hue_degrees": 116.58
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1363,
+            148,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

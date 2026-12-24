@@ -1,0 +1,348 @@
+{
+  "version": 3,
+  "character": "inversion",
+  "source": {
+    "file": "Inversion.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "6400fc51349b4d73b9beab1a21c30b4a6e4117399c9e07eb74530778526a8be7"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        114,
+        128,
+        234,
+        721
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        530,
+        128,
+        160,
+        721
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        870,
+        128,
+        231,
+        721
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1187,
+        128,
+        313,
+        226
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1187,
+        368,
+        313,
+        176
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1187,
+        558,
+        313,
+        139
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1187,
+        711,
+        313,
+        150
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Skin",
+      "hex": "#FEC9A7",
+      "oklch": {
+        "lightness": 0.87443,
+        "chroma": 0.0756,
+        "hue_degrees": 54.16
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            151,
+            420,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "side",
+          "rect": [
+            594,
+            442,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Charcoal Shirt",
+      "hex": "#323131",
+      "oklch": {
+        "lightness": 0.31419,
+        "chroma": 0.00142,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            180,
+            293,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "head",
+          "rect": [
+            1296,
+            338,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Yellow Shirt Graphic",
+      "hex": "#FDCC04",
+      "oklch": {
+        "lightness": 0.86327,
+        "chroma": 0.17601,
+        "hue_degrees": 91.08
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1351,
+            464,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Red Shirt Graphic",
+      "hex": "#B6393A",
+      "oklch": {
+        "lightness": 0.5283,
+        "chroma": 0.16132,
+        "hue_degrees": 24.13
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1320,
+            421,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Black Shirt Graphic",
+      "hex": "#1C1B1B",
+      "oklch": {
+        "lightness": 0.22324,
+        "chroma": 0.00155,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1325,
+            476,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blue Gray Jeans",
+      "hex": "#949FBA",
+      "oklch": {
+        "lightness": 0.70291,
+        "chroma": 0.04151,
+        "hue_degrees": 267.8
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            186,
+            584,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "front",
+          "rect": [
+            259,
+            529,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Black Hair",
+      "hex": "#171616",
+      "oklch": {
+        "lightness": 0.20134,
+        "chroma": 0.00159,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1333,
+            165,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "head",
+          "rect": [
+            1360,
+            172,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Charcoal Boot Leather",
+      "hex": "#373636",
+      "oklch": {
+        "lightness": 0.33389,
+        "chroma": 0.0014,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1377,
+            626,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Red Sock Stripe",
+      "hex": "#C93B39",
+      "oklch": {
+        "lightness": 0.56256,
+        "chroma": 0.17933,
+        "hue_degrees": 25.72
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1301,
+            739,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Yellow Sock Stripe",
+      "hex": "#FDCE02",
+      "oklch": {
+        "lightness": 0.86715,
+        "chroma": 0.17715,
+        "hue_degrees": 92.04
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1390,
+            739,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Charcoal Sock Stripe",
+      "hex": "#302E2E",
+      "oklch": {
+        "lightness": 0.30326,
+        "chroma": 0.00288,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1300,
+            751,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "detail_3",
+          "rect": [
+            1391,
+            749,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

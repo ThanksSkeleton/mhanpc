@@ -39,16 +39,11 @@
     fallback.hidden = false;
   }
 
-  function cropFigure(student, sheet, key, showCaption = true) {
+  function cropFigure(student, sheet, key) {
     const {url, rect} = sheet.crops[key];
     const label = labels[key];
     const figure = document.createElement('figure');
     figure.className = 'artwork';
-    if (showCaption) {
-      const caption = document.createElement('figcaption');
-      caption.textContent = label;
-      figure.append(caption);
-    }
     const scroller = document.createElement('div');
     scroller.className = 'sheet-scroll';
     scroller.tabIndex = 0;
@@ -83,18 +78,22 @@
     previous.textContent = '‹';
     const current = document.createElement('span');
     current.setAttribute('aria-live', 'polite');
+    const positionIndicator = document.createElement('span');
+    positionIndicator.setAttribute('aria-hidden', 'true');
+    current.className = 'sheet-carousel-status';
     const next = document.createElement('button');
     next.type = 'button';
     next.setAttribute('aria-label', 'Next turnaround view');
     next.textContent = '›';
-    controls.append(previous, current, next);
+    controls.append(previous, positionIndicator, next, current);
 
     const keys = ['front', 'side', 'back'];
-    const slides = keys.map(key => cropFigure(student, sheet, key, false));
+    const slides = keys.map(key => cropFigure(student, sheet, key));
     let active = 0;
     function show(index) {
       active = (index + slides.length) % slides.length;
       slides.forEach((slide, position) => { slide.hidden = position !== active; });
+      positionIndicator.textContent = (active + 1) + ' / ' + slides.length;
       current.textContent = labels[keys[active]] + ' view';
     }
     previous.addEventListener('click', () => show(active - 1));
@@ -105,7 +104,7 @@
       show(active + (event.key === 'ArrowLeft' ? -1 : 1));
     });
     show(0);
-    carousel.append(controls, ...slides);
+    carousel.append(...slides, controls);
     return carousel;
   }
 
@@ -132,7 +131,7 @@
 
     const layout = document.createElement('div');
     layout.className = 'sheet-character-grid';
-    const head = cropFigure(student, sheet, 'head', false);
+    const head = cropFigure(student, sheet, 'head');
     const details = document.createElement('section');
     details.className = 'sheet-details';
     details.setAttribute('aria-label', 'Artwork details');

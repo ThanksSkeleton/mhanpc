@@ -1,0 +1,330 @@
+{
+  "version": 3,
+  "character": "polarity",
+  "source": {
+    "file": "Polarity.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "04efa5c06dc4934766113d7c17518c2807f820dd538531782189fc33390fa7b4"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        26,
+        118,
+        370,
+        764
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        416,
+        118,
+        343,
+        764
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        779,
+        118,
+        348,
+        764
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1165,
+        115,
+        342,
+        295
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1156,
+        428,
+        355,
+        138
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1186,
+        586,
+        277,
+        129
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1197,
+        732,
+        270,
+        146
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Navy Uniform",
+      "hex": "#2C2F46",
+      "oklch": {
+        "lightness": 0.31302,
+        "chroma": 0.04142,
+        "hue_degrees": 278.0
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            925,
+            323,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "back",
+          "rect": [
+            978,
+            424,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Silver Uniform Trim",
+      "hex": "#DEDEE0",
+      "oklch": {
+        "lightness": 0.90117,
+        "chroma": 0.0027,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1230,
+            533,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "White Shirt",
+      "hex": "#F0F1F6",
+      "oklch": {
+        "lightness": 0.95881,
+        "chroma": 0.00676,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1314,
+            444,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Skin",
+      "hex": "#FED3B5",
+      "oklch": {
+        "lightness": 0.89619,
+        "chroma": 0.06281,
+        "hue_degrees": 56.7
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1369,
+            242,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "head",
+          "rect": [
+            1358,
+            253,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Gold Laurel",
+      "hex": "#F5B409",
+      "oklch": {
+        "lightness": 0.80892,
+        "chroma": 0.16543,
+        "hue_degrees": 82.09
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1468,
+            550,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Metal Cuff Housing",
+      "hex": "#B0B0B5",
+      "oklch": {
+        "lightness": 0.75872,
+        "chroma": 0.00706,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1259,
+            660,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Pink Cuff Indicator",
+      "hex": "#E58EA7",
+      "oklch": {
+        "lightness": 0.74336,
+        "chroma": 0.10926,
+        "hue_degrees": 1.5
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1305,
+            668,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Navy Shoe Leather",
+      "hex": "#282B40",
+      "oklch": {
+        "lightness": 0.29604,
+        "chroma": 0.03841,
+        "hue_degrees": 277.52
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1387,
+            811,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Shoe Sole",
+      "hex": "#22232A",
+      "oklch": {
+        "lightness": 0.2581,
+        "chroma": 0.01317,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1437,
+            844,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blue Hair",
+      "hex": "#364682",
+      "oklch": {
+        "lightness": 0.41237,
+        "chroma": 0.10208,
+        "hue_degrees": 270.2
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1316,
+            147,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "head",
+          "rect": [
+            1245,
+            240,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blue Iris",
+      "hex": "#7297BD",
+      "oklch": {
+        "lightness": 0.66337,
+        "chroma": 0.07013,
+        "hue_degrees": 249.59
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1333,
+            222,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

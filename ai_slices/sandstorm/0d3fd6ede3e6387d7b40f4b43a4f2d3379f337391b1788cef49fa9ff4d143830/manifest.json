@@ -1,0 +1,390 @@
+{
+  "version": 3,
+  "character": "sandstorm",
+  "source": {
+    "file": "Sandstorm.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "0d3fd6ede3e6387d7b40f4b43a4f2d3379f337391b1788cef49fa9ff4d143830"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        83,
+        131,
+        271,
+        728
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        512,
+        131,
+        175,
+        726
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        849,
+        131,
+        266,
+        726
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1190,
+        127,
+        309,
+        279
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1190,
+        424,
+        309,
+        139
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1190,
+        582,
+        309,
+        130
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1190,
+        731,
+        309,
+        126
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Sand Suit Fabric",
+      "hex": "#FEE1BF",
+      "oklch": {
+        "lightness": 0.92509,
+        "chroma": 0.05491,
+        "hue_degrees": 71.49
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            243,
+            322,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "front",
+          "rect": [
+            192,
+            552,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Orange Suit Trim",
+      "hex": "#FC8D04",
+      "oklch": {
+        "lightness": 0.7483,
+        "chroma": 0.17581,
+        "hue_degrees": 59.39
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            157,
+            562,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "side",
+          "rect": [
+            613,
+            326,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Charcoal Suit Trim",
+      "hex": "#333434",
+      "oklch": {
+        "lightness": 0.32404,
+        "chroma": 0.0014,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "side",
+          "rect": [
+            628,
+            325,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Belt Buckle",
+      "hex": "#2E2D2E",
+      "oklch": {
+        "lightness": 0.29857,
+        "chroma": 0.00227,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            216,
+            426,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Skin",
+      "hex": "#FEDEBD",
+      "oklch": {
+        "lightness": 0.91888,
+        "chroma": 0.05608,
+        "hue_degrees": 67.9
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1329,
+            277,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Brown Hair",
+      "hex": "#784C31",
+      "oklch": {
+        "lightness": 0.46024,
+        "chroma": 0.07206,
+        "hue_degrees": 51.65
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1305,
+            234,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Amber Iris",
+      "hex": "#FBB722",
+      "oklch": {
+        "lightness": 0.82167,
+        "chroma": 0.16318,
+        "hue_degrees": 80.25
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1352,
+            234,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Orange Boot Armor",
+      "hex": "#FE8A03",
+      "oklch": {
+        "lightness": 0.74608,
+        "chroma": 0.17899,
+        "hue_degrees": 57.49
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1371,
+            465,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Boot Sole",
+      "hex": "#131312",
+      "oklch": {
+        "lightness": 0.18633,
+        "chroma": 0.00199,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1367,
+            550,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cyan Canister Body",
+      "hex": "#02DBFE",
+      "oklch": {
+        "lightness": 0.82033,
+        "chroma": 0.14459,
+        "hue_degrees": 214.79
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1258,
+            647,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blue Canister Side",
+      "hex": "#02A5D9",
+      "oklch": {
+        "lightness": 0.6759,
+        "chroma": 0.13409,
+        "hue_degrees": 229.8
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1249,
+            687,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Silver Goggle Accent",
+      "hex": "#AAA8A8",
+      "oklch": {
+        "lightness": 0.73324,
+        "chroma": 0.0023,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1305,
+            750,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cyan Goggle Lens",
+      "hex": "#02DEFE",
+      "oklch": {
+        "lightness": 0.82738,
+        "chroma": 0.14459,
+        "hue_degrees": 212.97
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1261,
+            794,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "detail_3",
+          "rect": [
+            1368,
+            779,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Charcoal Goggle Frame",
+      "hex": "#454444",
+      "oklch": {
+        "lightness": 0.38762,
+        "chroma": 0.00135,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1441,
+            793,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

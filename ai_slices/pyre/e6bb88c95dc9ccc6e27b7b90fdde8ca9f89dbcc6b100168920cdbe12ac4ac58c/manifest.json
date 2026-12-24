@@ -1,0 +1,281 @@
+{
+  "version": 3,
+  "character": "pyre",
+  "source": {
+    "file": "pyre.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "e6bb88c95dc9ccc6e27b7b90fdde8ca9f89dbcc6b100168920cdbe12ac4ac58c"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        111,
+        129,
+        266,
+        729
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        499,
+        130,
+        200,
+        726
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        845,
+        129,
+        250,
+        726
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1223,
+        128,
+        264,
+        280
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1245,
+        426,
+        200,
+        119
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1186,
+        562,
+        315,
+        113
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1278,
+        690,
+        119,
+        170
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Plum Suit",
+      "hex": "#4E3456",
+      "oklch": {
+        "lightness": 0.36955,
+        "chroma": 0.0655,
+        "hue_degrees": 318.03
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            225,
+            336,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "back",
+          "rect": [
+            980,
+            340,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Orange Suit Stripe",
+      "hex": "#FD982D",
+      "oklch": {
+        "lightness": 0.76916,
+        "chroma": 0.16382,
+        "hue_degrees": 61.24
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            1014,
+            370,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Orange Crest",
+      "hex": "#FD952F",
+      "oklch": {
+        "lightness": 0.76424,
+        "chroma": 0.16431,
+        "hue_degrees": 59.34
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1332,
+            151,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "head",
+          "rect": [
+            1277,
+            168,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Orange Hand",
+      "hex": "#FE9832",
+      "oklch": {
+        "lightness": 0.7707,
+        "chroma": 0.16286,
+        "hue_degrees": 60.19
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1320,
+            753,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Pale Beak",
+      "hex": "#FEDEAE",
+      "oklch": {
+        "lightness": 0.91571,
+        "chroma": 0.07141,
+        "hue_degrees": 77.72
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1409,
+            279,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Purple Iris",
+      "hex": "#9D528F",
+      "oklch": {
+        "lightness": 0.54964,
+        "chroma": 0.12659,
+        "hue_degrees": 334.56
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1369,
+            259,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dark Boot Upper",
+      "hex": "#493749",
+      "oklch": {
+        "lightness": 0.36363,
+        "chroma": 0.03872,
+        "hue_degrees": 326.34
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1364,
+            496,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Orange Boot Sole",
+      "hex": "#FE9A32",
+      "oklch": {
+        "lightness": 0.77407,
+        "chroma": 0.16212,
+        "hue_degrees": 61.28
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1367,
+            524,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Plum Collar",
+      "hex": "#4F3557",
+      "oklch": {
+        "lightness": 0.37327,
+        "chroma": 0.06538,
+        "hue_degrees": 318.03
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1344,
+            608,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

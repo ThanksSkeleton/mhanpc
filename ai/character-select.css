@@ -1,0 +1,38 @@
+.selection-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: 1rem;
+}
+.selection-controls button {
+  padding: .55rem .8rem;
+  border: 1px solid #587582;
+  border-radius: .25rem;
+  background: #223843;
+  color: #edf5f8;
+  font: inherit;
+  cursor: pointer;
+}
+.selection-controls button[aria-pressed="true"] {
+  border-color: #9fe8ff;
+  background: #9fe8ff;
+  color: #14232d;
+}
+.selection-controls button:focus-visible {
+  outline: 2px solid #9fe8ff;
+  outline-offset: 2px;
+}
+.hero-tile .playbook-portrait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #14232d;
+  font-size: clamp(2rem, 8vw, 4rem);
+  font-weight: 700;
+}
+.hero-tile .playbook-portrait.banned { color: #ff6c6c; }
+#playbooks .hero-tile-grid {
+  grid-template-columns: repeat(5, minmax(0, 9rem));
+  margin-bottom: clamp(.45rem, 1vw, .8rem);
+}
+#playbooks .hero-tile:hover { border-color: #587582; }

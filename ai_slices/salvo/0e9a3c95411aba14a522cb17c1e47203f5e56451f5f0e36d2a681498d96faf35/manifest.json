@@ -1,0 +1,343 @@
+{
+  "version": 3,
+  "character": "salvo",
+  "source": {
+    "file": "salvo.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "0e9a3c95411aba14a522cb17c1e47203f5e56451f5f0e36d2a681498d96faf35"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        106,
+        131,
+        232,
+        699
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        521,
+        131,
+        143,
+        699
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        867,
+        131,
+        230,
+        699
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1183,
+        131,
+        319,
+        313
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1269,
+        458,
+        135,
+        113
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1183,
+        585,
+        318,
+        121
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1238,
+        721,
+        238,
+        134
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Rust Red Hair",
+      "hex": "#D85344",
+      "oklch": {
+        "lightness": 0.61594,
+        "chroma": 0.17018,
+        "hue_degrees": 29.27
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1359,
+            154,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Skin",
+      "hex": "#FED5BA",
+      "oklch": {
+        "lightness": 0.90108,
+        "chroma": 0.05854,
+        "hue_degrees": 55.19
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1320,
+            277,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Brown Face Marking",
+      "hex": "#B6654E",
+      "oklch": {
+        "lightness": 0.59431,
+        "chroma": 0.11025,
+        "hue_degrees": 36.71
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1377,
+            266,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Copper Iris",
+      "hex": "#42110B",
+      "oklch": {
+        "lightness": 0.26003,
+        "chroma": 0.07722,
+        "hue_degrees": 30.08
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1315,
+            244,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Tan Camouflage",
+      "hex": "#C9B197",
+      "oklch": {
+        "lightness": 0.77425,
+        "chroma": 0.04523,
+        "hue_degrees": 69.32
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1286,
+            652,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Khaki Camouflage",
+      "hex": "#94825E",
+      "oklch": {
+        "lightness": 0.61386,
+        "chroma": 0.05524,
+        "hue_degrees": 84.29
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1330,
+            650,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dark Olive Camouflage",
+      "hex": "#483F30",
+      "oklch": {
+        "lightness": 0.37242,
+        "chroma": 0.02733,
+        "hue_degrees": 80.35
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1341,
+            677,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Graphite Knee Pad",
+      "hex": "#5C5C5C",
+      "oklch": {
+        "lightness": 0.47478,
+        "chroma": 0.0,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            177,
+            593,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Black Boot Leather",
+      "hex": "#5D5B5A",
+      "oklch": {
+        "lightness": 0.47271,
+        "chroma": 0.00303,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            167,
+            792,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Black Patch Fabric",
+      "hex": "#1F1F1F",
+      "oklch": {
+        "lightness": 0.23929,
+        "chroma": 0.0,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1361,
+            513,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blue Embroidery",
+      "hex": "#2F6BB1",
+      "oklch": {
+        "lightness": 0.52378,
+        "chroma": 0.12694,
+        "hue_degrees": 254.22
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1316,
+            540,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Red Glove Armor",
+      "hex": "#D95C4B",
+      "oklch": {
+        "lightness": 0.63024,
+        "chroma": 0.16072,
+        "hue_degrees": 30.02
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1346,
+            744,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Black Glove Fabric",
+      "hex": "#5E5E5E",
+      "oklch": {
+        "lightness": 0.48193,
+        "chroma": 0.0,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1408,
+            781,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

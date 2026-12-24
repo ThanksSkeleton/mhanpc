@@ -1,0 +1,323 @@
+{
+  "version": 3,
+  "character": "finale",
+  "source": {
+    "file": "Finale.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "14d7c425e422f530144bc09051141af2c114a679f9ebcda4e85516eac9ba4535"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        113,
+        130,
+        229,
+        724
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        512,
+        130,
+        178,
+        724
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        862,
+        130,
+        247,
+        724
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1187,
+        130,
+        313,
+        306
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1184,
+        454,
+        318,
+        124
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1187,
+        595,
+        312,
+        123
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1187,
+        735,
+        312,
+        123
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "White Suit Fabric",
+      "hex": "#FCFDFD",
+      "oklch": {
+        "lightness": 0.99329,
+        "chroma": 0.00106,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            224,
+            333,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Charcoal Waistband",
+      "hex": "#27282A",
+      "oklch": {
+        "lightness": 0.2766,
+        "chroma": 0.00394,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            225,
+            420,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Lime Suit Star",
+      "hex": "#ABCD09",
+      "oklch": {
+        "lightness": 0.79491,
+        "chroma": 0.18929,
+        "hue_degrees": 121.0
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            246,
+            325,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Purple Suit Star",
+      "hex": "#754BA2",
+      "oklch": {
+        "lightness": 0.50007,
+        "chroma": 0.13816,
+        "hue_degrees": 304.14
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            216,
+            313,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Charcoal Jester Hat",
+      "hex": "#393A3E",
+      "oklch": {
+        "lightness": 0.34899,
+        "chroma": 0.00704,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1396,
+            191,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Silver Lavender Hair",
+      "hex": "#DAD0E3",
+      "oklch": {
+        "lightness": 0.87132,
+        "chroma": 0.02797,
+        "hue_degrees": 309.18
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1315,
+            212,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Purple Star Makeup",
+      "hex": "#7650A1",
+      "oklch": {
+        "lightness": 0.50897,
+        "chroma": 0.12888,
+        "hue_degrees": 303.84
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1318,
+            275,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Lime Star Makeup",
+      "hex": "#BBD904",
+      "oklch": {
+        "lightness": 0.83367,
+        "chroma": 0.19595,
+        "hue_degrees": 119.3
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1375,
+            270,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dark Burgundy Iris",
+      "hex": "#270C13",
+      "oklch": {
+        "lightness": 0.20091,
+        "chroma": 0.04621,
+        "hue_degrees": 5.91
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1315,
+            258,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Skin",
+      "hex": "#FDEDDD",
+      "oklch": {
+        "lightness": 0.95453,
+        "chroma": 0.02745,
+        "hue_degrees": 67.49
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1299,
+            659,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Silver Button",
+      "hex": "#ACADAE",
+      "oklch": {
+        "lightness": 0.74712,
+        "chroma": 0.00183,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1363,
+            530,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "White Boot Upper",
+      "hex": "#FBFAFC",
+      "oklch": {
+        "lightness": 0.98642,
+        "chroma": 0.00283,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1368,
+            796,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

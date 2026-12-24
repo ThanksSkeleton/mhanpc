@@ -121,6 +121,10 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
         figures = f'<div class="original-artworks">{portrait}<div id="visual-aids"></div></div>'
         if gm:
             figures += sheet_slot
+    select_link = (
+        '      <a class="hero-navigation-link" href="ai/character-select.html">Character Select</a>\n'
+        if mode == "ai" else ""
+    )
 
     return f'''<!doctype html>
 <html lang="en">
@@ -142,7 +146,7 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
 <body data-mode="{mode}" data-section="{section}">
   <main class="browser">
     <div class="sidebar">
-      <form id="students"></form>
+{select_link}      <form id="students"></form>
     </div>
     <div class="character">
       <p id="justification" class="restricted"{'' if restricted else ' hidden'}>{escape(student.get("justification", ""))}</p>
@@ -174,6 +178,104 @@ def write_page(path, url, base, mode, section, student, gallery=False):
     target = ROOT / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(page(student, url, base, mode, section, gallery), encoding="utf-8")
+
+
+def character_select(sheets):
+    def grid(tiles, indent="      "):
+        items = "\n".join(f"{indent}  {tile}" for tile in tiles)
+        return f'{indent}<ul class="hero-tile-grid">\n{items}\n{indent}</ul>'
+
+    def playbook_tile(name, student):
+        if "justification" in student:
+            portrait = '<span class="playbook-portrait banned" role="img" aria-label="Banned">×</span>'
+        else:
+            portrait = '<span class="playbook-portrait" aria-hidden="true">?</span>'
+        return f'<li><div class="hero-tile">{portrait}<strong>{escape(name)}</strong></div></li>'
+
+    def character_tile(student):
+        slug = student["slug"]
+        portrait = (sheets[slug]["crops"]["head"]["url"] if slug in sheets
+                    else quote(artwork(student, "original"), safe="/"))
+        name = escape(student["hero"])
+        playbook = student.get("playbook")
+        label = f"<span>{escape(playbook)}</span>" if playbook else ""
+        return (
+            f'<li><a class="hero-tile" href="ai/students/{quote(slug)}.html">'
+            f'<img src="{escape(portrait)}" alt=""><strong>{name}</strong>{label}</a></li>'
+        )
+
+    roster = [student for student in RECORDS
+              if not student.get("draft") and student.get("category", "students") == "students"]
+    # Core Book, Halcyon City Herald Collection, Secrets of A.E.G.I.S., and Unbound.
+    release_books = (
+        {"Beacon", "Bull", "Delinquent", "Doomed", "Janus", "Legacy", "Nova", "Outsider", "Protege", "Transformed"},
+        {"Innocent", "Joined", "Newborn", "Reformed", "Star"},
+        {"Brain", "Soldier"},
+        {"Harbinger", "Nomad", "Scion"},
+    )
+    playbook_rows = [[] for _ in release_books]
+    other_playbooks = []
+    for student in roster:
+        if name := student.get("playbook"):
+            name = name.partition(" (")[0]
+            for book, row in zip(release_books, playbook_rows):
+                if name in book:
+                    row.append(playbook_tile(name, student))
+                    break
+            else:
+                other_playbooks.append(playbook_tile(name, student))
+    core, *supplements = playbook_rows
+    playbooks = "\n".join(grid(row) for row in (core[:5], core[5:], *supplements, other_playbooks) if row)
+    characters = [student for student in roster if student.get("hero")]
+    premades = grid(character_tile(student) for student in characters if student.get("premade"))
+    solid, difficult = [], []
+    for student in characters:
+        group = solid if student.get("rating") == 3 else difficult
+        group.append(character_tile(student))
+
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../">
+  <title>Character Select | MHA NPCs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{versioned_asset('sheet.css')}">
+  <link rel="stylesheet" href="{versioned_asset('ai/character-select.css')}">
+  <script src="{versioned_asset('ai/character-select.js')}" defer></script>
+</head>
+<body class="character-select">
+  <main>
+    <header>
+      <h1>Character Select</h1>
+      <a class="hero-navigation-link" href="ai/">Back to AI gallery</a>
+    </header>
+    <div class="selection-controls" role="group" aria-label="Character select view">
+      <button type="button" aria-controls="playbooks" aria-pressed="true">Playbook Selection</button>
+      <button type="button" aria-controls="premades" aria-pressed="false">Premade Selection</button>
+      <button type="button" aria-controls="npcs" aria-pressed="false">NPC Selection</button>
+    </div>
+    <div id="playbooks">
+{playbooks}
+    </div>
+    <div id="premades" hidden>
+{premades}
+    </div>
+    <div id="npcs" hidden>
+      <section aria-labelledby="solid-npcs">
+        <h2 id="solid-npcs">Solid NPCs</h2>
+{grid(solid, "        ")}
+      </section>
+      <section aria-labelledby="difficult-npcs">
+        <h2 id="difficult-npcs">Difficult NPCs</h2>
+{grid(difficult, "        ")}
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+'''
 
 
 def generate():
@@ -215,6 +317,7 @@ def generate():
             path = prefix + "students/" + student["slug"] + ".html"
             write_page(path, BASE_URL + path, "../" + base if prefix else "../",
                        mode, section, student)
+    (ROOT / "ai/character-select.html").write_text(character_select(sheets), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,261 @@
+{
+  "version": 3,
+  "character": "ascend",
+  "source": {
+    "file": "Ascend.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "edac83a2656e39703f4bdf3949bcb21e1e52185a0340e00991a5f9c8432e092b"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        33,
+        130,
+        366,
+        721
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        480,
+        130,
+        285,
+        719
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        800,
+        130,
+        365,
+        719
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1184,
+        127,
+        317,
+        249
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1184,
+        391,
+        317,
+        145
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1184,
+        550,
+        317,
+        142
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1184,
+        704,
+        317,
+        157
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Skin",
+      "hex": "#FEC996",
+      "oklch": {
+        "lightness": 0.87108,
+        "chroma": 0.08938,
+        "hue_degrees": 65.11
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            128,
+            349,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "detail_2",
+          "rect": [
+            1379,
+            627,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Yellow Suit Fabric",
+      "hex": "#FED506",
+      "oklch": {
+        "lightness": 0.88193,
+        "chroma": 0.18034,
+        "hue_degrees": 94.76
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            217,
+            366,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Red Chest Emblem",
+      "hex": "#FA1205",
+      "oklch": {
+        "lightness": 0.62227,
+        "chroma": 0.25028,
+        "hue_degrees": 29.58
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            222,
+            314,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Red Trunks",
+      "hex": "#FB231A",
+      "oklch": {
+        "lightness": 0.63101,
+        "chroma": 0.24421,
+        "hue_degrees": 29.09
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            224,
+            431,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Red Boot Upper",
+      "hex": "#FE1D0D",
+      "oklch": {
+        "lightness": 0.6334,
+        "chroma": 0.24981,
+        "hue_degrees": 29.75
+      },
+      "samples": [
+        {
+          "crop": "side",
+          "rect": [
+            575,
+            733,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Yellow Boot Stripe",
+      "hex": "#FDE011",
+      "oklch": {
+        "lightness": 0.90308,
+        "chroma": 0.18553,
+        "hue_degrees": 99.64
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            901,
+            727,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Orange Hair",
+      "hex": "#FD7102",
+      "oklch": {
+        "lightness": 0.7074,
+        "chroma": 0.19396,
+        "hue_degrees": 47.4
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            972,
+            183,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "head",
+          "rect": [
+            1319,
+            165,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Red Visor",
+      "hex": "#B10C06",
+      "oklch": {
+        "lightness": 0.48136,
+        "chroma": 0.19212,
+        "hue_degrees": 29.33
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1299,
+            233,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

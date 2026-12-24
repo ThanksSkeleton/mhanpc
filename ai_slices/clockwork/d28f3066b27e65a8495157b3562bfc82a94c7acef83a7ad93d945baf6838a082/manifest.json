@@ -1,0 +1,352 @@
+{
+  "version": 3,
+  "character": "clockwork",
+  "source": {
+    "file": "clockwork.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "d28f3066b27e65a8495157b3562bfc82a94c7acef83a7ad93d945baf6838a082"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        29,
+        120,
+        368,
+        765
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        415,
+        120,
+        364,
+        765
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        797,
+        120,
+        357,
+        765
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1175,
+        120,
+        330,
+        297
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1176,
+        432,
+        329,
+        147
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1176,
+        593,
+        329,
+        122
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1176,
+        728,
+        329,
+        157
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Coveralls",
+      "hex": "#875264",
+      "oklch": {
+        "lightness": 0.5043,
+        "chroma": 0.07447,
+        "hue_degrees": 358.24
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            965,
+            322,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "front",
+          "rect": [
+            205,
+            358,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Coverall Trim",
+      "hex": "#E5C3C5",
+      "oklch": {
+        "lightness": 0.84682,
+        "chroma": 0.03878,
+        "hue_degrees": 13.93
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            971,
+            291,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Knee Pads",
+      "hex": "#7E3351",
+      "oklch": {
+        "lightness": 0.43401,
+        "chroma": 0.10904,
+        "hue_degrees": 357.61
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            170,
+            618,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Leather Tool Belt",
+      "hex": "#8C5548",
+      "oklch": {
+        "lightness": 0.50861,
+        "chroma": 0.07671,
+        "hue_degrees": 34.06
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1235,
+            643,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Brass Buckle",
+      "hex": "#EAB677",
+      "oklch": {
+        "lightness": 0.80981,
+        "chroma": 0.10027,
+        "hue_degrees": 70.97
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1325,
+            616,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Steel Tools",
+      "hex": "#E4E2E0",
+      "oklch": {
+        "lightness": 0.91378,
+        "chroma": 0.00348,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1383,
+            633,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Red Emblem",
+      "hex": "#DD433E",
+      "oklch": {
+        "lightness": 0.60504,
+        "chroma": 0.19169,
+        "hue_degrees": 26.52
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1339,
+            506,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Emblem Inset",
+      "hex": "#28221F",
+      "oklch": {
+        "lightness": 0.25767,
+        "chroma": 0.01073,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1340,
+            479,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Boot Upper",
+      "hex": "#8F526A",
+      "oklch": {
+        "lightness": 0.51671,
+        "chroma": 0.08664,
+        "hue_degrees": 355.49
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1352,
+            805,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Boot Toe Cap",
+      "hex": "#4C393E",
+      "oklch": {
+        "lightness": 0.36727,
+        "chroma": 0.02799,
+        "hue_degrees": 1.1
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1288,
+            827,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Skin",
+      "hex": "#FED4C3",
+      "oklch": {
+        "lightness": 0.90131,
+        "chroma": 0.05274,
+        "hue_degrees": 43.22
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1354,
+            265,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Burgundy Hair",
+      "hex": "#A04C66",
+      "oklch": {
+        "lightness": 0.52908,
+        "chroma": 0.11456,
+        "hue_degrees": 2.21
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1337,
+            136,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Rose Eyes",
+      "hex": "#D5637F",
+      "oklch": {
+        "lightness": 0.64522,
+        "chroma": 0.14555,
+        "hue_degrees": 6.64
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1358,
+            236,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

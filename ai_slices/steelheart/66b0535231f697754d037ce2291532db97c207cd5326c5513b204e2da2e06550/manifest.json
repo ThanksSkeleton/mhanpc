@@ -1,0 +1,312 @@
+{
+  "version": 3,
+  "character": "steelheart",
+  "source": {
+    "file": "Steelheart.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "66b0535231f697754d037ce2291532db97c207cd5326c5513b204e2da2e06550"
+  },
+  "crops": {
+    "front": {
+      "file": "front.png",
+      "rect": [
+        98,
+        117,
+        264,
+        690
+      ]
+    },
+    "side": {
+      "file": "side.png",
+      "rect": [
+        530,
+        115,
+        154,
+        690
+      ]
+    },
+    "back": {
+      "file": "back.png",
+      "rect": [
+        831,
+        116,
+        266,
+        690
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "rect": [
+        1179,
+        108,
+        266,
+        266
+      ]
+    },
+    "detail_1": {
+      "file": "detail-1.png",
+      "rect": [
+        1232,
+        391,
+        204,
+        165
+      ]
+    },
+    "detail_2": {
+      "file": "detail-2.png",
+      "rect": [
+        1242,
+        570,
+        184,
+        128
+      ]
+    },
+    "detail_3": {
+      "file": "detail-3.png",
+      "rect": [
+        1224,
+        713,
+        223,
+        129
+      ]
+    }
+  },
+  "palette": [
+    {
+      "label": "Purple Jacket",
+      "hex": "#59225E",
+      "oklch": {
+        "lightness": 0.35884,
+        "chroma": 0.11568,
+        "hue_degrees": 324.27
+      },
+      "samples": [
+        {
+          "crop": "back",
+          "rect": [
+            963,
+            294,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Light Pink Trousers",
+      "hex": "#FEC8DA",
+      "oklch": {
+        "lightness": 0.88534,
+        "chroma": 0.06527,
+        "hue_degrees": 356.63
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            274,
+            509,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Light Pink Shirt",
+      "hex": "#FEC7DA",
+      "oklch": {
+        "lightness": 0.88354,
+        "chroma": 0.06683,
+        "hue_degrees": 355.93
+      },
+      "samples": [
+        {
+          "crop": "front",
+          "rect": [
+            243,
+            302,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Light Pink Lettering",
+      "hex": "#FECADA",
+      "oklch": {
+        "lightness": 0.88895,
+        "chroma": 0.06217,
+        "hue_degrees": 358.11
+      },
+      "samples": [
+        {
+          "crop": "detail_2",
+          "rect": [
+            1309,
+            608,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Pink Hair",
+      "hex": "#F82F82",
+      "oklch": {
+        "lightness": 0.64903,
+        "chroma": 0.23684,
+        "hue_degrees": 2.59
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1333,
+            137,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Skin",
+      "hex": "#FECCAC",
+      "oklch": {
+        "lightness": 0.88108,
+        "chroma": 0.07113,
+        "hue_degrees": 54.19
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1342,
+            232,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Purple Iris",
+      "hex": "#A54B91",
+      "oklch": {
+        "lightness": 0.55115,
+        "chroma": 0.14642,
+        "hue_degrees": 336.69
+      },
+      "samples": [
+        {
+          "crop": "head",
+          "rect": [
+            1337,
+            207,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cuff Metal",
+      "hex": "#8A8A99",
+      "oklch": {
+        "lightness": 0.63839,
+        "chroma": 0.02223,
+        "hue_degrees": null
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1328,
+            503,
+            3,
+            3
+          ]
+        },
+        {
+          "crop": "detail_1",
+          "rect": [
+            1377,
+            479,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cuff Indicator",
+      "hex": "#FC899C",
+      "oklch": {
+        "lightness": 0.76044,
+        "chroma": 0.14021,
+        "hue_degrees": 10.46
+      },
+      "samples": [
+        {
+          "crop": "detail_1",
+          "rect": [
+            1370,
+            499,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Purple Shoe Leather",
+      "hex": "#57215D",
+      "oklch": {
+        "lightness": 0.35385,
+        "chroma": 0.11511,
+        "hue_degrees": 323.57
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1259,
+            782,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Pink Rubber Sole",
+      "hex": "#FEC8DB",
+      "oklch": {
+        "lightness": 0.88563,
+        "chroma": 0.06571,
+        "hue_degrees": 355.51
+      },
+      "samples": [
+        {
+          "crop": "detail_3",
+          "rect": [
+            1347,
+            819,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "reconstruction": {
+    "file": "reconstructed.png",
+    "width": 1536,
+    "height": 1024,
+    "background": "#FEFEFE"
+  }
+}

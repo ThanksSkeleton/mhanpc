@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../">
+  <title>Character Select | MHA NPCs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="sheet.css?v=e66a47a78d26">
+  <link rel="stylesheet" href="ai/character-select.css?v=61c4ec541bea">
+  <script src="ai/character-select.js?v=c5737f15c30d" defer></script>
+</head>
+<body class="character-select">
+  <main>
+    <header>
+      <h1>Character Select</h1>
+      <a class="hero-navigation-link" href="ai/">Back to AI gallery</a>
+    </header>
+    <div class="selection-controls" role="group" aria-label="Character select view">
+      <button type="button" aria-controls="playbooks" aria-pressed="true">Playbook Selection</button>
+      <button type="button" aria-controls="premades" aria-pressed="false">Premade Selection</button>
+      <button type="button" aria-controls="npcs" aria-pressed="false">NPC Selection</button>
+    </div>
+    <div id="playbooks">
+      <ul class="hero-tile-grid">
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Protege</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Beacon</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Nova</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Legacy</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Delinquent</strong></div></li>
+      </ul>
+      <ul class="hero-tile-grid">
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Transformed</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Bull</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Doomed</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Outsider</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait banned" role="img" aria-label="Banned">×</span><strong>Janus</strong></div></li>
+      </ul>
+      <ul class="hero-tile-grid">
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Star</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Innocent</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Joined</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Newborn</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait banned" role="img" aria-label="Banned">×</span><strong>Reformed</strong></div></li>
+      </ul>
+      <ul class="hero-tile-grid">
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Brain</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait banned" role="img" aria-label="Banned">×</span><strong>Soldier</strong></div></li>
+      </ul>
+      <ul class="hero-tile-grid">
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Scion</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait banned" role="img" aria-label="Banned">×</span><strong>Harbinger</strong></div></li>
+        <li><div class="hero-tile"><span class="playbook-portrait banned" role="img" aria-label="Banned">×</span><strong>Nomad</strong></div></li>
+      </ul>
+      <ul class="hero-tile-grid">
+        <li><div class="hero-tile"><span class="playbook-portrait" aria-hidden="true">?</span><strong>Seeker</strong></div></li>
+      </ul>
+    </div>
+    <div id="premades" hidden>
+      <ul class="hero-tile-grid">
+        <li><a class="hero-tile" href="ai/students/diving-belle.html"><img src="ai_slices/diving-belle/17fba45b02043b8e4784becfde497a4ad56b20ffdd49a873118be8c07df1e88a/head.png?v=1a7d837eb1c9" alt=""><strong>Diving Belle</strong><span>Protege</span></a></li>
+        <li><a class="hero-tile" href="ai/students/sandstorm.html"><img src="ai_slices/sandstorm/0d3fd6ede3e6387d7b40f4b43a4f2d3379f337391b1788cef49fa9ff4d143830/head.png?v=3d93c5537072" alt=""><strong>Sandstorm</strong><span>Beacon</span></a></li>
+        <li><a class="hero-tile" href="ai/students/polarity.html"><img src="ai_slices/polarity/04efa5c06dc4934766113d7c17518c2807f820dd538531782189fc33390fa7b4/head.png?v=c743e9d3f188" alt=""><strong>Polarity</strong><span>Nova</span></a></li>
+        <li><a class="hero-tile" href="ai/students/spectacle.html"><img src="ai_slices/spectacle/b96a9de571cd7a56f0b6a3dcac293662acf384c1c751fcb443bf907147bc7f1a/head.png?v=902d32bb27e1" alt=""><strong>Spectacle</strong><span>Star</span></a></li>
+        <li><a class="hero-tile" href="ai/students/superposition.html"><img src="ai_slices/superposition/f8eb9c251ddac8667c8181626475a139ceacbeed8faf5b9d1baedd2a2decb2d3/head.png?v=9a9112633be5" alt=""><strong>SuperPosition</strong><span>Legacy</span></a></li>
+        <li><a class="hero-tile" href="ai/students/inversion.html"><img src="ai_slices/inversion/6400fc51349b4d73b9beab1a21c30b4a6e4117399c9e07eb74530778526a8be7/head.png?v=540592f787ad" alt=""><strong>Inversion</strong><span>Delinquent</span></a></li>
+        <li><a class="hero-tile" href="ai/students/clockwork.html"><img src="ai_slices/clockwork/d28f3066b27e65a8495157b3562bfc82a94c7acef83a7ad93d945baf6838a082/head.png?v=efa249b7b1cb" alt=""><strong>Clockwork</strong><span>Brain</span></a></li>
+        <li><a class="hero-tile" href="ai/students/badger.html"><img src="ai_slices/badger/95e52760d111bb580dca143a85b7eef7c4eed34f9cbaafa53ae82426a96d4c58/head.png?v=ee0220949780" alt=""><strong>Badger</strong><span>Transformed</span></a></li>
+        <li><a class="hero-tile" href="ai/students/ascend.html"><img src="ai_slices/ascend/edac83a2656e39703f4bdf3949bcb21e1e52185a0340e00991a5f9c8432e092b/head.png?v=418e9deefb5e" alt=""><strong>Ascend</strong><span>Bull</span></a></li>
+      </ul>
+    </div>
+    <div id="npcs" hidden>
+      <section aria-labelledby="solid-npcs">
+        <h2 id="solid-npcs">Solid NPCs</h2>
+        <ul class="hero-tile-grid">
+          <li><a class="hero-tile" href="ai/students/diving-belle.html"><img src="ai_slices/diving-belle/17fba45b02043b8e4784becfde497a4ad56b20ffdd49a873118be8c07df1e88a/head.png?v=1a7d837eb1c9" alt=""><strong>Diving Belle</strong><span>Protege</span></a></li>
+          <li><a class="hero-tile" href="ai/students/sandstorm.html"><img src="ai_slices/sandstorm/0d3fd6ede3e6387d7b40f4b43a4f2d3379f337391b1788cef49fa9ff4d143830/head.png?v=3d93c5537072" alt=""><strong>Sandstorm</strong><span>Beacon</span></a></li>
+          <li><a class="hero-tile" href="ai/students/polarity.html"><img src="ai_slices/polarity/04efa5c06dc4934766113d7c17518c2807f820dd538531782189fc33390fa7b4/head.png?v=c743e9d3f188" alt=""><strong>Polarity</strong><span>Nova</span></a></li>
+          <li><a class="hero-tile" href="ai/students/spectacle.html"><img src="ai_slices/spectacle/b96a9de571cd7a56f0b6a3dcac293662acf384c1c751fcb443bf907147bc7f1a/head.png?v=902d32bb27e1" alt=""><strong>Spectacle</strong><span>Star</span></a></li>
+          <li><a class="hero-tile" href="ai/students/superposition.html"><img src="ai_slices/superposition/f8eb9c251ddac8667c8181626475a139ceacbeed8faf5b9d1baedd2a2decb2d3/head.png?v=9a9112633be5" alt=""><strong>SuperPosition</strong><span>Legacy</span></a></li>
+          <li><a class="hero-tile" href="ai/students/inversion.html"><img src="ai_slices/inversion/6400fc51349b4d73b9beab1a21c30b4a6e4117399c9e07eb74530778526a8be7/head.png?v=540592f787ad" alt=""><strong>Inversion</strong><span>Delinquent</span></a></li>
+          <li><a class="hero-tile" href="ai/students/clockwork.html"><img src="ai_slices/clockwork/d28f3066b27e65a8495157b3562bfc82a94c7acef83a7ad93d945baf6838a082/head.png?v=efa249b7b1cb" alt=""><strong>Clockwork</strong><span>Brain</span></a></li>
+          <li><a class="hero-tile" href="ai/students/badger.html"><img src="ai_slices/badger/95e52760d111bb580dca143a85b7eef7c4eed34f9cbaafa53ae82426a96d4c58/head.png?v=ee0220949780" alt=""><strong>Badger</strong><span>Transformed</span></a></li>
+          <li><a class="hero-tile" href="ai/students/ascend.html"><img src="ai_slices/ascend/edac83a2656e39703f4bdf3949bcb21e1e52185a0340e00991a5f9c8432e092b/head.png?v=418e9deefb5e" alt=""><strong>Ascend</strong><span>Bull</span></a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="difficult-npcs">
+        <h2 id="difficult-npcs">Difficult NPCs</h2>
+        <ul class="hero-tile-grid">
+          <li><a class="hero-tile" href="ai/students/finale.html"><img src="ai_slices/finale/14d7c425e422f530144bc09051141af2c114a679f9ebcda4e85516eac9ba4535/head.png?v=dea486eba3b5" alt=""><strong>Finale</strong><span>Doomed</span></a></li>
+          <li><a class="hero-tile" href="ai/students/gemma-taku.html"><img src="ai_slices/gemma-taku/5052958b9dacf69561fb3b76ee53bfe2bdf973b26a50d2783b097c046b86dd5e/head.png?v=f2a6270a4288" alt=""><strong>Gemma Taku</strong><span>Outsider</span></a></li>
+          <li><a class="hero-tile" href="ai/students/salvo.html"><img src="ai_slices/salvo/0e9a3c95411aba14a522cb17c1e47203f5e56451f5f0e36d2a681498d96faf35/head.png?v=ec934952d586" alt=""><strong>Salvo</strong><span>Scion</span></a></li>
+          <li><a class="hero-tile" href="ai/students/phosphorea.html"><img src="ai_slices/phosphorea/6f763e6ce684a2a33dce988c474a5b436e0387a71d071f2be2951b08f4cb1099/head.png?v=9ee00ae2f7bf" alt=""><strong>Phosphorea</strong><span>Seeker</span></a></li>
+          <li><a class="hero-tile" href="ai/students/honeybee.html"><img src="ai_slices/honeybee/9c21ef4b0b677a20d632af6b2dc709039b37c40a5e629980ec92977c015a426c/head.png?v=eb7adb884b00" alt=""><strong>Honeybee</strong><span>Innocent</span></a></li>
+          <li><a class="hero-tile" href="ai/students/steelheart.html"><img src="ai_slices/steelheart/66b0535231f697754d037ce2291532db97c207cd5326c5513b204e2da2e06550/head.png?v=9c97fb55d527" alt=""><strong>Steelheart</strong><span>Joined (Nova)</span></a></li>
+          <li><a class="hero-tile" href="ai/students/pyre.html"><img src="ai_slices/pyre/e6bb88c95dc9ccc6e27b7b90fdde8ca9f89dbcc6b100168920cdbe12ac4ac58c/head.png?v=2ff4a1680ffc" alt=""><strong>Pyre</strong><span>Newborn</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
